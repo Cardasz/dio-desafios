@@ -1,0 +1,53 @@
+Table Fato_Atividade_Docente {
+  idFato int [pk, increment]
+  idProfessor int [ref: > Dim_Professor.idProfessor]
+  idDepartamento int [ref: > Dim_Departamento.idDepartamento]
+  idCurso int [ref: > Dim_Curso.idCurso]
+  idDisciplina int [ref: > Dim_Disciplina.idDisciplina]
+  idData_Oferta_Disciplina int [ref: > Dim_Data.idData]
+  idData_Oferta_Curso int [ref: > Dim_Data.idData]
+  carga_horaria_ministrada int
+  qtd_disciplinas_ministradas int
+  qtd_cursos_atuacao int
+  flag_coordenador boolean
+}
+
+Table Dim_Professor {
+  idProfessor int [pk]
+  nome_professor varchar(100)
+  titulacao varchar(45)
+  regime_trabalho varchar(45)
+}
+
+Table Dim_Departamento {
+  idDepartamento int [pk]
+  nome varchar(45)
+  campus varchar(45)
+  idProfessor_coordenador int
+}
+
+Table Dim_Curso {
+  idCurso int [pk]
+  nome_curso varchar(100)
+  modalidade varchar(45)
+  turno varchar(45)
+}
+
+Table Dim_Disciplina {
+  idDisciplina int [pk]
+  nome_disciplina varchar(100)
+  carga_horaria_padrao int
+  possui_pre_requisito boolean
+  lista_pre_requisitos varchar(255)
+}
+
+Table Dim_Data {
+  idData int [pk]
+  data_completa date
+  dia int
+  mes int
+  nome_mes varchar(20)
+  trimestre int
+  semestre int
+  ano int
+}
