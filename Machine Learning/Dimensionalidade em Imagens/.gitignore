@@ -1,0 +1,15 @@
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Configurações locais de IDE e SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
