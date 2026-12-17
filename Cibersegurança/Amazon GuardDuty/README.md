@@ -20,12 +20,15 @@ Desafio criativo da **DIO (Digital Innovation One)** na trilha de **Ciberseguran
 6. [Resultados e aprendizados](#resultados-e-aprendizados)
 7. [Limitações e próximos passos](#limitações-e-próximos-passos)
 8. [Referências](#referências)
+9. [Autor](#autor)
 
 ---
 
 ## Objetivo
 
 Às 02h40, faltam 20 minutos para a próxima carga de dados. A equipe precisa avaliar se consegue reduzir a exposição do servidor sem interromper o processamento e identificar qual evidência justificaria o isolamento da máquina.
+
+---
 
 ## Cenário simulado
 
@@ -37,6 +40,8 @@ Desafio criativo da **DIO (Digital Innovation One)** na trilha de **Ciberseguran
 | Severidade | 2,0 (baixa), valor fictício compatível com o papel de alvo |
 | Exposição | TCP 22 liberada para qualquer IPv4 |
 | Uso previsto | Administração por chave pública via VPN corporativa |
+
+---
 
 ## Tecnologias e evidências
 
@@ -52,13 +57,14 @@ Desafio criativo da **DIO (Digital Innovation One)** na trilha de **Ciberseguran
 
 ## Estrutura do repositório
 
-Dentro de `dio-desafios/Cibersegurança/Amazon GuardDuty/` ficam os três arquivos do projeto.
+```text
+Amazon GuardDuty/
+├── PROMPT.md   # Entrega principal do desafio, pronta para copiar
+├── README.md   # Apresentação e instruções
+└── TESTES.md   # Entradas, respostas de exemplo e critérios de validação
+```
 
-| Arquivo | Finalidade |
-| :--- | :--- |
-| [README.md](README.md) | Apresentação e instruções |
-| [PROMPT.md](PROMPT.md) | Entrega principal do desafio, pronta para copiar |
-| [TESTES.md](TESTES.md) | Entradas, respostas de exemplo e critérios de validação |
+---
 
 ## Como executar
 
@@ -67,15 +73,21 @@ Dentro de `dio-desafios/Cibersegurança/Amazon GuardDuty/` ficam os três arquiv
 3. Na mesma conversa, faça a pergunta do segundo teste. Para o terceiro, abra outra conversa e substitua os blocos indicados no [roteiro](TESTES.md).
 4. Compare cada resposta com os critérios do roteiro. Registre divergências, ajuste a instrução correspondente e repita o teste.
 
+---
+
 ## Resultados e aprendizados
 
 A primeira decisão depende de duas verificações distintas. A regra pública já justifica revisar a exposição do SSH. Para avaliar comprometimento, é preciso correlacionar autenticações e autorizações. Uma conexão aceita pela rede ainda pode ser recusada pelo serviço SSH.
 
 O refinamento do prompt permite registrar uma decisão provisória mesmo quando faltam dados. Isso evita que uma pergunta sobre a origem resulte em um país inventado ou que uma máquina de laboratório seja descartada da análise sem checagem.
 
+---
+
 ## Limitações e próximos passos
 
 Os casos são simulações textuais. Não houve acesso a uma conta AWS nem coleta de logs reais. Em um laboratório autorizado, o próximo passo é comparar as respostas com registros anonimizados e verificar se a decisão muda diante de uma autenticação confirmada.
+
+---
 
 ## Referências
 

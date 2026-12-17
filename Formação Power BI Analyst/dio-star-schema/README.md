@@ -7,30 +7,26 @@ Projeto desenvolvido como parte do **Desafio de Projeto da Formação Power BI A
 
 ---
 
-## Estrutura do Repositório
+## Índice
 
-Para manter o projeto organizado e de fácil navegação, o repositório segue a estrutura abaixo:
-
-```text
-📦 dio-desafio-star-schema-universidade
- ┣ 📂 codigo
- ┃ ┗ 📜 star_schema.dbml              # Script DBML utilizado para gerar o diagrama no dbdiagram.io
- ┣ 📂 imagens
- ┃ ┣ 🖼️ 01_modelo_relacional.png      # Diagrama relacional original (base do desafio)
- ┃ ┗ 🖼️ 02_star_schema_professor.png  # Diagrama dimensional (Star Schema) resultante
- ┗ 📜 README.md                       # Documentação do projeto
-```
+1. [Objetivo e escopo da modelagem](#objetivo-e-escopo-da-modelagem)
+2. [Arquitetura do Star Schema](#arquitetura-do-star-schema)
+3. [Diagramas (Relacional vs. Dimensional)](#diagramas-relacional-vs-dimensional)
+4. [Tecnologias utilizadas](#tecnologias-utilizadas)
+5. [Estrutura do repositório](#estrutura-do-repositório)
+6. [Como visualizar](#como-visualizar)
+7. [Autor](#autor)
 
 ---
 
-## Objetivo e Escopo da Modelagem
+## Objetivo e escopo da modelagem
 
-A partir do diagrama entidade-relacionamento original da universidade, a modelagem dimensional foi conduzida seguindo as diretrizes propostas no desafio:
+A partir do diagrama entidade-relacionamento original da universidade, a modelagem dimensional foi conduzida seguindo as diretrizes do desafio:
 
-- **Foco de Análise (Grão):** O **Professor** é o objeto central de estudo, refletindo sua atuação nos cursos ministrados, disciplinas lecionadas e vínculo departamental.
-- **Exclusão de Entidades Fora de Escopo:** As tabelas `Aluno` e `Matriculado` do modelo original foram desconsideradas, pois o contexto analítico não exige métricas estudantis.
-- **Desnormalização (Padrão Estrela):** Para evitar a estrutura *Snowflake*, todas as dimensões conectam-se diretamente à Tabela Fato. Os dados de `Pré-requisitos` e `Pré-requisitos das disciplinas` foram absorvidos pela dimensão de disciplinas (`Dim_Disciplina`).
-- **Dimensão Temporal (`Dim_Data`):** Como o modelo relacional original não possuía atributos temporais, foi criada uma dimensão de datas com múltiplas granularidades (dia, mês, trimestre, semestre e ano) para suportar análises de datas de oferta de cursos e disciplinas.
+- **Foco de análise (grão):** o **Professor** é o objeto central de estudo, refletindo sua atuação nos cursos ministrados, disciplinas lecionadas e vínculo departamental.
+- **Exclusão de entidades fora de escopo:** as tabelas `Aluno` e `Matriculado` do modelo original foram desconsideradas, pois o contexto analítico não exige métricas estudantis.
+- **Desnormalização (padrão estrela):** para evitar a estrutura *Snowflake*, todas as dimensões conectam-se diretamente à Tabela Fato. Os dados de `Pré-requisitos` e `Pré-requisitos das disciplinas` foram absorvidos pela dimensão `Dim_Disciplina`.
+- **Dimensão temporal (`Dim_Data`):** como o modelo relacional original não possuía atributos temporais, foi criada uma dimensão de datas com múltiplas granularidades (dia, mês, trimestre, semestre e ano) para suportar análises de datas de oferta de cursos e disciplinas.
 
 ---
 
@@ -40,7 +36,7 @@ O esquema em estrela foi estruturado com **1 Tabela Fato** central e **5 Tabelas
 
 ### Tabela Fato
 
-- **`Fato_Atividade_Docente`**: Centraliza as chaves estrangeiras das dimensões (`idProfessor`, `idDepartamento`, `idCurso`, `idDisciplina`, `idData_Oferta_Disciplina`, `idData_Oferta_Curso`) e armazena os indicadores quantitativos da atividade docente:
+- **`Fato_Atividade_Docente`**: centraliza as chaves estrangeiras das dimensões (`idProfessor`, `idDepartamento`, `idCurso`, `idDisciplina`, `idData_Oferta_Disciplina`, `idData_Oferta_Curso`) e armazena os indicadores quantitativos da atividade docente:
   - `carga_horaria_ministrada`
   - `qtd_disciplinas_ministradas`
   - `qtd_cursos_atuacao`
@@ -48,11 +44,11 @@ O esquema em estrela foi estruturado com **1 Tabela Fato** central e **5 Tabelas
 
 ### Tabelas Dimensão
 
-- **`Dim_Professor`**: Atributos descritivos do docente (`idProfessor`, `nome_professor`, `titulacao`, `regime_trabalho`).
-- **`Dim_Departamento`**: Informações sobre a unidade acadêmica e coordenação (`idDepartamento`, `nome`, `campus`, `idProfessor_coordenador`).
-- **`Dim_Curso`**: Detalhes dos cursos em que o professor atua (`idCurso`, `nome_curso`, `modalidade`, `turno`).
-- **`Dim_Disciplina`**: Dados das matérias ministradas, já desnormalizados com informações de pré-requisitos (`idDisciplina`, `nome_disciplina`, `carga_horaria_padrao`, `possui_pre_requisito`, `lista_pre_requisitos`).
-- **`Dim_Data`**: Calendário analítico com diferentes níveis de granularidade temporal (`idData`, `data_completa`, `dia`, `mes`, `nome_mes`, `trimestre`, `semestre`, `ano`).
+- **`Dim_Professor`**: atributos descritivos do docente (`idProfessor`, `nome_professor`, `titulacao`, `regime_trabalho`).
+- **`Dim_Departamento`**: informações sobre a unidade acadêmica e coordenação (`idDepartamento`, `nome`, `campus`, `idProfessor_coordenador`).
+- **`Dim_Curso`**: detalhes dos cursos em que o professor atua (`idCurso`, `nome_curso`, `modalidade`, `turno`).
+- **`Dim_Disciplina`**: dados das matérias ministradas, desnormalizados com informações de pré-requisitos (`idDisciplina`, `nome_disciplina`, `carga_horaria_padrao`, `possui_pre_requisito`, `lista_pre_requisitos`).
+- **`Dim_Data`**: calendário analítico com múltiplos níveis de granularidade temporal (`idData`, `data_completa`, `dia`, `mes`, `nome_mes`, `trimestre`, `semestre`, `ano`).
 
 ---
 
@@ -64,8 +60,6 @@ Diagrama fornecido como ponto de partida contendo as entidades operacionais da u
 
 ![Modelo Relacional Original](./imagens/01_modelo_relacional.png)
 
----
-
 ### 2. Modelo Dimensional Resultante (Star Schema / OLAP)
 
 Diagrama em estrela gerado no **dbdiagram.io** com foco exclusivo nos indicadores dos professores:
@@ -74,11 +68,34 @@ Diagrama em estrela gerado no **dbdiagram.io** com foco exclusivo nos indicadore
 
 ---
 
-## Ferramentas e Conceitos Aplicados
+## Tecnologias utilizadas
 
-- **dbdiagram.io (DBML):** Criação do esquema visual e exportação do diagrama dimensional.
-- **Modelagem Dimensional (Kimball):** Separação clara entre fatos (métricas e chaves) e dimensões (contexto descritivo).
-- **Desnormalização e Granularidade:** Consolidação de tabelas auxiliares e definição de múltiplos níveis temporais na `Dim_Data`.
+| Ferramenta / Conceito | Aplicação no projeto |
+| :--- | :--- |
+| **dbdiagram.io (DBML)** | Criação do esquema visual e exportação do diagrama dimensional |
+| **Modelagem Dimensional (Kimball)** | Separação entre fatos (métricas e chaves) e dimensões (contexto descritivo) |
+| **Desnormalização e Granularidade** | Consolidação de tabelas auxiliares e múltiplos níveis temporais em `Dim_Data` |
+
+---
+
+## Estrutura do repositório
+
+```text
+dio-star-schema/
+├── codigo/
+│   └── star_schema.dbml               # Script DBML utilizado no dbdiagram.io
+├── imagens/
+│   ├── 01_modelo_relacional.png       # Diagrama relacional original (base do desafio)
+│   └── 02_star_schema_professor.png   # Diagrama dimensional (Star Schema) resultante
+└── README.md                          # Documentação do projeto
+```
+
+---
+
+## Como visualizar
+
+1. Consulte os diagramas exportados na pasta `./imagens/`.
+2. Para editar ou explorar o esquema interativamente, copie o conteúdo de `./codigo/star_schema.dbml` no [dbdiagram.io](https://dbdiagram.io/).
 
 ---
 

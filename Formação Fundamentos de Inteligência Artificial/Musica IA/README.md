@@ -1,146 +1,135 @@
-<h1 align="center">
-  Break These Chains
-</h1>
+# Break These Chains — Criação Musical com IA Generativa
 
-<h3 align="center">
-  Christian Thrash Metal · Criação Musical com Inteligência Artificial Generativa
-</h3>
+![Gênero](https://img.shields.io/badge/Gênero-Christian_Thrash_Metal-8B0000?style=for-the-badge)
+![IA Generativa](https://img.shields.io/badge/IA_Generativa-Criação_Musical-4B0082?style=for-the-badge)
+![Prompt Engineering](https://img.shields.io/badge/Prompt_Engineering-000000?style=for-the-badge)
+![Trilha](https://img.shields.io/badge/DIO-Fundamentos_de_IA-6E5494?style=for-the-badge)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Gênero-Christian_Thrash_Metal-8B0000?style=for-the-badge" alt="Gênero" title="Gênero">
-  <img src="https://img.shields.io/badge/IA_Generativa-Criação_Musical-4B0082?style=for-the-badge" alt="IA Generativa" title="IA Generativa">
-  <img src="https://img.shields.io/badge/Prompt_Engineering-000000?style=for-the-badge" alt="Prompt Engineering" title="Prompt Engineering">
-  <img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" alt="Markdown" title="Markdown">
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" title="GitHub">
-</p>
+Projeto experimental de criação musical desenvolvido na **Formação Fundamentos de Inteligência Artificial** da **DIO (Digital Innovation One)**. A proposta une a energia do **Thrash Metal**, riffs técnicos de guitarra e vocais masculinos limpos e intensos a uma mensagem cristã sobre fé, redenção, libertação espiritual e graça divina.
 
-<p align="center">
-  <a href="descrição">Descrição</a>   |   
-  <a href="tecnologias-utilizadas">Tecnologias</a>   |   
-  <a href="processo-de-criação">Processo</a>   |   
-  <a href="resultados">Resultados</a>   |   
-  <a href="reflexão">Reflexão</a>   |   
-  <a href="estrutura-do-repositório">Estrutura</a>
-</p>
+> **Principal objetivo:** demonstrar como a Inteligência Artificial pode atuar como ferramenta criativa na produção musical, transformando uma visão artística estruturada em uma composição com identidade e propósito.
 
 ---
 
-## Descrição
+## Índice
 
-**Break These Chains** é um projeto experimental de criação musical cristã utilizando **Inteligência Artificial Generativa**.
-
-A proposta é unir a energia agressiva do **Thrash Metal**, riffs marcantes de guitarra e vocais masculinos intensos a uma mensagem cristã sobre **fé, redenção, libertação espiritual e o poder da graça divina**.
-
-A música possui **letra original em inglês** e busca transmitir uma atmosfera sombria, cinematográfica e emocional, equilibrando peso instrumental com melodias fortes e refrões impactantes.
-
-### Ficha do Projeto
-
-| Item                      | Detalhe                                                         |
-| :------------------------ | :-------------------------------------------------------------- |
-| **Título**         | Break These Chains                                              |
-| **Gênero**         | Christian Thrash Metal                                          |
-| **Idioma da letra** | Inglês (original)                                              |
-| **Vocal**           | Masculino, limpo e intenso (sem *screams* ou guturais)        |
-| **Atmosfera**       | Sombria, cinematográfica e emocional                           |
-| **Temática**       | Fé, redenção, libertação espiritual e graça divina        |
-| **Abordagem**       | Composição assistida por IA generativa e engenharia de prompt |
+1. [Descrição e ficha do projeto](#descrição-e-ficha-do-projeto)
+2. [Tecnologias utilizadas](#tecnologias-utilizadas)
+3. [Processo de criação](#processo-de-criação)
+4. [Estrutura do repositório](#estrutura-do-repositório)
+5. [Como reproduzir](#como-reproduzir)
+6. [Resultados](#resultados)
+7. [Reflexão](#reflexão)
+8. [Licença](#licença)
+9. [Autor](#autor)
 
 ---
 
-## Tecnologias Utilizadas
+## Descrição e ficha do projeto
 
-| Tecnologia                                              | Aplicação no Projeto                                                                                                           |
-| :------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------- |
-| **Inteligência Artificial Generativa**           | Plataforma de IA para criação e produção musical.                                                                            |
-| **Engenharia de Prompt (*Prompt Engineering*)** | Desenvolvimento de instruções detalhadas para orientar a composição, os arranjos, os instrumentos e a interpretação vocal. |
-| **Markdown**                                      | Estruturação da documentação do projeto.                                                                                     |
-| **GitHub**                                        | Organização, versionamento e documentação do projeto.                                                                        |
+A composição possui **letra original em inglês** e busca uma atmosfera sombria, cinematográfica e emocional, equilibrando peso instrumental com melodias fortes e refrões marcantes.
+
+| Item | Detalhe |
+| :--- | :--- |
+| **Título** | Break These Chains |
+| **Gênero** | Christian Thrash Metal |
+| **Idioma da letra** | Inglês (original) |
+| **Vocal** | Masculino, limpo e intenso (sem *screams* ou guturais) |
+| **Atmosfera** | Sombria, cinematográfica e emocional |
+| **Temática** | Fé, redenção, libertação espiritual e graça divina |
+| **Abordagem** | Composição assistida por IA generativa e engenharia de prompt |
 
 ---
 
-## Processo de Criação
+## Tecnologias utilizadas
 
-O processo começou com a definição de uma **identidade musical** que combinasse elementos do Thrash Metal clássico com características do Rock e Metal alternativo.
+| Tecnologia | Aplicação no projeto |
+| :--- | :--- |
+| **Inteligência Artificial Generativa** | Plataforma de IA para criação e produção musical |
+| **Engenharia de Prompt (*Prompt Engineering*)** | Especificação detalhada de arranjos, instrumentos, dinâmica e interpretação vocal |
+| **Markdown** | Estruturação da documentação, do prompt e da letra |
+| **GitHub** | Organização e versionamento dos artefatos do projeto |
 
-A criação foi dividida em duas etapas principais:
+---
 
-### Direção Musical (*Sound Design*)
+## Processo de criação
 
-Foi desenvolvido um prompt em inglês especificando as características sonoras desejadas:
+O processo partiu da definição de uma identidade musical que combina elementos do Thrash Metal clássico com características do Rock e Metal alternativo, dividido em duas etapas principais:
 
-| Elemento                         | Direção Sonora                                                                        |
-| :------------------------------- | :-------------------------------------------------------------------------------------- |
-| 🎸 **Guitarras**           | Distorcidas, com riffs rápidos, técnicos e memoráveis.                               |
-| 🔩 **Execução rítmica** | Bastante peso, utilizando *palm muting*.                                              |
-| 🥁 **Bateria**             | Agressiva, com pedal duplo e mudanças dinâmicas de andamento.                         |
-| 🎛️ **Baixo**             | Encorpado, acompanhando a intensidade das guitarras.                                    |
-| ⚡ **Solos**               | Melódicos, com *bends*, harmonizações e frases marcantes.                          |
-| 🎤 **Vocais**              | Masculinos, limpos, intensos e emocionalmente expressivos, sem *screams* ou guturais. |
+### Direção musical (*Sound Design*)
 
-### Composição da Letra (*Lyrics*)
+Foi estruturado um prompt em inglês especificando os parâmetros sonoros desejados:
 
-A letra foi desenvolvida integralmente em inglês, abordando **conflitos internos, tentações, sofrimento, arrependimento, fé e libertação através de Jesus Cristo**.
+| Elemento | Direção sonora |
+| :--- | :--- |
+| **Guitarras** | Distorcidas, com riffs rápidos, técnicos e memoráveis |
+| **Execução rítmica** | Peso acentuado com uso de *palm muting* |
+| **Bateria** | Agressiva, com pedal duplo e mudanças dinâmicas de andamento |
+| **Baixo** | Encorpado, sustentando a intensidade das guitarras |
+| **Solos** | Melódicos, com *bends*, harmonizações e frases marcantes |
+| **Vocais** | Masculinos, limpos, intensos e expressivos, sem *screams* ou guturais |
 
-A estrutura musical foi organizada em seções específicas para orientar a IA:
+### Composição da letra (*Lyrics*)
 
-| Ordem | Seção            | Função na Narrativa                              |
-| :---: | :----------------- | :------------------------------------------------- |
-|  01  | `[INTRO]`        | Abertura e construção da atmosfera.              |
-|  02  | `[VERSE]`        | Desenvolvimento do conflito.                       |
-|  03  | `[PRE-CHORUS]`   | Elevação de tensão para o refrão.              |
-|  04  | `[CHORUS]`       | Mensagem central, marcante e fácil de acompanhar. |
-|  05  | `[BRIDGE]`       | Transição e virada emocional.                    |
-|  06  | `[BREAKDOWN]`    | Ponto de maior peso e intensidade.                 |
-|  07  | `[GUITAR SOLO]`  | Destaque melódico e técnico instrumental.        |
-|  08  | `[FINAL CHORUS]` | Clímax e reafirmação da mensagem.               |
-|  09  | `[OUTRO]`        | Encerramento.                                      |
+A letra foi escrita integralmente em inglês, abordando conflitos internos, tentações, sofrimento, arrependimento, fé e libertação através de Jesus Cristo. A estrutura foi marcada em 9 seções para orientar a geração musical:
 
-> O objetivo foi construir uma música com **evolução progressiva de intensidade**, destacando um refrão forte e um *breakdown* pesado, sem perder a identidade melódica.
+| Ordem | Seção | Função na narrativa |
+| :-: | :--- | :--- |
+| 01 | `[INTRO]` | Abertura e construção da atmosfera |
+| 02 | `[VERSE]` | Desenvolvimento do conflito |
+| 03 | `[PRE-CHORUS]` | Elevação de tensão para o refrão |
+| 04 | `[CHORUS]` | Mensagem central, marcante e fácil de acompanhar |
+| 05 | `[BRIDGE]` | Transição e virada emocional |
+| 06 | `[BREAKDOWN]` | Ponto de maior peso e intensidade |
+| 07 | `[GUITAR SOLO]` | Destaque melódico e técnico instrumental |
+| 08 | `[FINAL CHORUS]` | Clímax e reafirmação da mensagem |
+| 09 | `[OUTRO]` | Encerramento |
+
+> O arranjo foi planejado para entregar **evolução progressiva de intensidade**, destacando um refrão forte e um *breakdown* pesado sem abrir mão da identidade melódica.
+
+---
+
+## Estrutura do repositório
+
+```text
+Musica IA/
+├── docs/
+│   ├── prompt-direcao-musical.md   # Prompt de direção sonora e instrumentação
+│   └── letra-original.md           # Letra autoral em inglês com marcações estruturais
+├── music/                          # Arquivos de áudio gerados no experimento
+├── LICENSE                         # Licença MIT do projeto
+└── README.md                       # Documentação principal
+```
+
+---
+
+## Como reproduzir
+
+1. Consulte as instruções de sonoridade em `docs/prompt-direcao-musical.md`.
+2. Utilize a letra estruturada em `docs/letra-original.md` em uma plataforma de criação musical com IA generativa que suporte tags de estrutura (`[INTRO]`, `[CHORUS]`, `[BREAKDOWN]`).
+3. Compare os resultados gerados com os arquivos armazenados na pasta `music/`.
 
 ---
 
 ## Resultados
 
-O projeto recebeu o título **Break These Chains**, com uma proposta de **Christian Thrash Metal**.
+A direção artística consolidada sob o título **Break These Chains** entregou a primeira geração musical alinhada aos critérios definidos:
 
-A direção artística busca entregar:
-
-- ✅ Instrumental pesado e tecnicamente elaborado.
-- ✅ Riffs de guitarra com identidade própria.
-- ✅ Vocais limpos com intensidade e emoção.
-- ✅ Refrão marcante e fácil de acompanhar.
-- ✅ Letra cristã com mensagem de esperança, fé e transformação.
-
-A primeira geração musical foi iniciada com a configuração definida no prompt, utilizando a letra original e as instruções de sonoridade.
-
-> **Principal objetivo:** demonstrar como a Inteligência Artificial pode ser utilizada como ferramenta criativa na produção musical, transformando uma ideia artística em uma composição com identidade e propósito.
+- Instrumental pesado e tecnicamente elaborado.
+- Riffs de guitarra com identidade própria.
+- Vocais limpos com intensidade e emoção.
+- Refrão marcante e de fácil memorização.
+- Letra cristã centrada em fé, esperança e transformação.
 
 ---
 
 ## Reflexão
 
-Criar uma música utilizando IA vai muito além de escrever uma descrição e clicar em gerar.
+Criar uma música com IA vai além de escrever uma descrição genérica e gerar um áudio. O principal desafio está em **traduzir uma visão musical em instruções precisas** sobre estrutura, intensidade instrumental, interpretação vocal, dinâmica de refrões e propósito lírico.
 
-O maior desafio está em **traduzir uma ideia musical em instruções suficientemente detalhadas** para que a ferramenta compreenda a intenção artística. Foi necessário pensar na estrutura da música, na intensidade dos instrumentos, nas características vocais, na dinâmica dos refrões e, principalmente, na mensagem que a composição deveria transmitir.
+A tecnologia amplia a capacidade de prototipação, mas a identidade da obra nasce das referências, das escolhas e da mensagem definidas por quem a dirige.
 
-O projeto também demonstra que a IA pode ser uma grande aliada no processo criativo, mas a identidade da obra nasce na visão, nas referências e nas escolhas de quem desenvolve a ideia.
-
-<p align="center">
-  <b><i>A tecnologia produz o som. A mensagem vem de quem a cria.</i></b>
-</p>
-
----
-
-## Estrutura do Repositório
-
-```text
-📦 break-these-chains
- ┣ 📂 docs
- ┃ ┣ 📜 prompt-direcao-musical.md
- ┃ ┗ 📜 letra-original.md
- ┣ 📜 LICENSE
- ┗ 📜 README.md
-```
+> *A tecnologia produz o som. A mensagem vem de quem a cria.*
 
 ---
 
@@ -150,6 +139,9 @@ Este projeto está sob a licença **MIT**. Consulte o arquivo [LICENSE](./LICENS
 
 ---
 
-<p align="center">
-  Desenvolvido com criatividade e Inteligência Artificial.
-</p>
+## Autor
+
+Desenvolvido por **Gabriel Cardoso de Moraes**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gabriel-cardoso-de-moraes-9129451a7/)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cardasz)

@@ -1,12 +1,12 @@
 # Redução de Dimensionalidade em Imagens para Redes Neurais
 
-![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Zero Dependencies](<https://img.shields.io/badge/Dependências-Nenhuma%20(Python%20Puro)-2EA44F?style=for-the-badge>)
 ![Formats](<https://img.shields.io/badge/Formatos-PPM%20(P3)%20%7C%20PGM%20(P2)%20%7C%20PNG-6E5494?style=for-the-badge>)
 
 Projeto desenvolvido como **Desafio de Projeto da DIO (Digital Innovation One)** na formação de **Machine Learning**. O objetivo é implementar, em **Python puro** (sem bibliotecas externas como OpenCV, NumPy ou Pillow), algoritmos de pré-processamento de imagens para transformar uma imagem colorida (RGB) em **níveis de cinza (0 a 255)** e em **imagem binarizada (0 e 255 — preto e branco)**.
 
-> **Destaque:** Toda a leitura de pixels, aplicação das fórmulas matemáticas, gravação em formato PGM e exportação visual em PNG foi construída utilizando apenas recursos nativos da biblioteca padrão do Python (`open()`, listas, laços de repetição, `os`, `struct` e `zlib`).
+> **Destaque:** Toda a leitura de pixels, aplicação das fórmulas matemáticas, gravação em formato PGM e exportação visual em PNG foi construída utilizando apenas recursos nativos da biblioteca padrão do Python (`open()`, listas, laços de repetição, `os`, `sys`, `struct` e `zlib`).
 
 ---
 
@@ -22,6 +22,7 @@ Projeto desenvolvido como **Desafio de Projeto da DIO (Digital Innovation One)**
 8. [Desafios encontrados e aprendizados](#desafios-encontrados-e-aprendizados)
 9. [Limitações e próximos passos](#limitações-e-próximos-passos)
 10. [Referências](#referências)
+11. [Autor](#autor)
 
 ---
 
@@ -53,24 +54,24 @@ $$
 
 Para evitar a necessidade de implementar decodificadores complexos de compressão (como JPEG) do zero e manter o foco nos algoritmos de processamento de pixels, foram escolhidos os formatos ASCII da família **Netpbm**, além de uma exportação auxiliar em **PNG** para visualização:
 
-| Formato                | Tipo                       | Aplicação no projeto                                         |
-| :--------------------- | :------------------------- | :------------------------------------------------------------- |
-| **PPM (`P3`)** | Texto (ASCII)              | Leitura manual dos pixels RGB da imagem colorida original      |
-| **PGM (`P2`)** | Texto (ASCII)              | Gravação da imagem convertida para escala de cinza (0 a 255) |
-| **PGM (`P2`)** | Texto (ASCII)              | Gravação da imagem binarizada com valores 0 e 255            |
-| **PNG**          | Binário nativo (`zlib`) | Exportação do antes e depois para visualização direta      |
+| Formato | Tipo | Aplicação no projeto |
+| :--- | :--- | :--- |
+| **PPM (`P3`)** | Texto (ASCII) | Leitura manual dos pixels RGB da imagem colorida original |
+| **PGM (`P2`)** | Texto (ASCII) | Gravação da imagem convertida para escala de cinza (0 a 255) |
+| **PGM (`P2`)** | Texto (ASCII) | Gravação da imagem binarizada com valores 0 e 255 |
+| **PNG** | Binário nativo (`zlib`) | Exportação do antes e depois para visualização direta |
 
 ---
 
 ## Tecnologias utilizadas
 
-| Ferramenta / Módulo            | Uso no projeto                                                                                     |
-| :------------------------------ | :------------------------------------------------------------------------------------------------- |
-| **Python 3**              | Linguagem principal (sem dependências externas)                                                   |
-| **`open()` e listas**   | Leitura e escrita manual dos arquivos PPM (`P3`) e PGM (`P2`)                                  |
-| **`os`**                | Manipulação de caminhos e criação automática de diretórios de saída                         |
+| Ferramenta / Módulo | Uso no projeto |
+| :--- | :--- |
+| **Python 3** | Linguagem principal (sem dependências externas) |
+| **`open()` e listas** | Leitura e escrita manual dos arquivos PPM (`P3`) e PGM (`P2`) |
+| **`os` e `sys`** | Manipulação de caminhos, criação de diretórios e resolução de importações nos testes |
 | **`struct` e `zlib`** | Montagem nativa dos *chunks* (`IHDR`, `IDAT`, `IEND`) para exportar PNGs de visualização |
-| **`assert`**            | Testes automatizados para validação matemática dos algoritmos                                   |
+| **`assert`** | Testes automatizados para validação matemática dos algoritmos |
 
 ---
 
@@ -78,46 +79,46 @@ Para evitar a necessidade de implementar decodificadores complexos de compressã
 
 ```text
 Entrada: images/input/*.ppm (PPM P3 - RGB)
-  └─ src/image_reader.py .......... Lê cabeçalho e matriz 2D de tuplas (R, G, B)
-      ├─ src/image_writer.py ...... Exporta original em PNG (images/output/png/)
-      └─ src/image_processor.py ... Aplica média ponderada (RGB → Grayscale 0–255)
-          ├─ src/image_writer.py .. Salva *_grayscale.pgm e *_grayscale.png
-          └─ src/image_processor.py Aplica thresholding (Grayscale → Binary 0/255)
-              └─ src/image_writer.py Salva *_binary.pgm e *_binary.png
+  └── src/image_reader.py .......... Lê cabeçalho e matriz 2D de tuplas (R, G, B)
+      ├── src/image_writer.py ...... Exporta original em PNG (images/output/png/)
+      └── src/image_processor.py ... Aplica média ponderada (RGB -> Grayscale 0-255)
+          ├── src/image_writer.py .. Salva *_grayscale.pgm e *_grayscale.png
+          └── src/image_processor.py Aplica thresholding (Grayscale -> Binary 0/255)
+              └── src/image_writer.py Salva *_binary.pgm e *_binary.png
 ```
 
-| Item                           | Detalhe                                                            |
-| :----------------------------- | :----------------------------------------------------------------- |
-| Entrada suportada              | Todos os arquivos `.ppm` (`P3`) presentes em `images/input/` |
-| Limiar padrão (*threshold*) | `128`                                                            |
-| Imagem de teste sintética     | `exemplo.ppm` (`6 × 6` pixels)                                |
-| Imagem real processada         | `The-Afghan-Girl.ppm` (`676 × 1024` pixels)                   |
+| Item | Detalhe |
+| :--- | :--- |
+| Entrada suportada | Todos os arquivos `.ppm` (`P3`) presentes em `images/input/` |
+| Limiar padrão (*threshold*) | `128` |
+| Imagem de teste sintética | `exemplo.ppm` (`6 x 6` pixels) |
+| Imagem real processada | `The-Afghan-Girl.ppm` (`676 x 1024` pixels) |
 
 ---
 
 ## Estrutura do repositório
 
 ```text
-📦 Dimensionalidade em Imagens para Redes Neurais
- ┣ 📂 images
- ┃ ┣ 📂 input
- ┃ ┃ ┣ 📜 exemplo.ppm                # Imagem RGB sintética (6x6) para validação rápida
- ┃ ┃ ┗ 📜 The-Afghan-Girl.ppm        # Imagem real convertida para PPM (P3)
- ┃ ┗ 📂 output
- ┃   ┣ 📂 png                        # Versões PNG (original, grayscale e binary) para visualização
- ┃   ┣ 📜 exemplo_grayscale.pgm
- ┃   ┣ 📜 exemplo_binary.pgm
- ┃   ┣ 📜 The-Afghan-Girl_grayscale.pgm
- ┃   ┗ 📜 The-Afghan-Girl_binary.pgm
- ┣ 📂 src
- ┃ ┣ 📜 image_reader.py              # Leitura manual dos pixels RGB (PPM P3)
- ┃ ┣ 📜 image_processor.py           # Algoritmos de escala de cinza e binarização
- ┃ ┗ 📜 image_writer.py              # Gravação em PGM (P2) e exportação visual em PNG
- ┣ 📂 tests
- ┃ ┗ 📜 test_processing.py           # Validação dos cálculos e matrizes com assert
- ┣ 📜 main.py                        # Orquestração e execução do pipeline
- ┣ 📜 .gitignore                     # Ignora caches e arquivos temporários do Python
- ┗ 📜 README.md
+Dimensionalidade em Imagens/
+├── images/
+│   ├── input/
+│   │   ├── exemplo.ppm                     # Imagem RGB sintética (6x6) para validação rápida
+│   │   └── The-Afghan-Girl.ppm             # Imagem real convertida para PPM (P3)
+│   └── output/
+│       ├── png/                            # Versões PNG (original, grayscale e binary) para visualização
+│       ├── exemplo_grayscale.pgm
+│       ├── exemplo_binary.pgm
+│       ├── The-Afghan-Girl_grayscale.pgm
+│       └── The-Afghan-Girl_binary.pgm
+├── src/
+│   ├── image_reader.py                     # Leitura manual dos pixels RGB (PPM P3)
+│   ├── image_processor.py                  # Algoritmos de escala de cinza e binarização
+│   └── image_writer.py                     # Gravação em PGM (P2) e exportação visual em PNG
+├── tests/
+│   └── test_processing.py                  # Validação dos cálculos e matrizes com assert
+├── .gitignore                              # Ignora caches e arquivos temporários do Python
+├── main.py                                 # Orquestração e execução do pipeline
+└── README.md
 ```
 
 ---
@@ -128,7 +129,7 @@ Entrada: images/input/*.ppm (PPM P3 - RGB)
 
 ```bash
 git clone https://github.com/Cardasz/dio-desafios.git
-cd "dio-desafios/Machine Learning/Dimensionalidade em Imagens para Redes Neurais"
+cd "dio-desafios/Machine Learning/Dimensionalidade em Imagens"
 ```
 
 > Não é necessário criar ambiente virtual nem instalar dependências externas, pois o projeto utiliza apenas a biblioteca padrão do Python.
@@ -166,22 +167,22 @@ Os testes em `tests/test_processing.py` validaram:
 - Limites exatos do *thresholding* (`127 → 0` e `128 → 255`);
 - Transformação completa de matrizes 2D.
 
-### Comparativo visual (Imagem real — `676 × 1024` px)
+### Comparativo visual (Imagem real — `676 x 1024` px)
 
-|                       Original (RGB)                       |                   Escala de Cinza (0–255)                   |              Binarizada (Threshold = 128)              |
-| :---------------------------------------------------------: | :-----------------------------------------------------------: | :-----------------------------------------------------: |
+| Original (RGB) | Escala de Cinza (0–255) | Binarizada (Threshold = 128) |
+| :---: | :---: | :---: |
 | ![Original](images/output/png/The-Afghan-Girl_original.png) | ![Grayscale](images/output/png/The-Afghan-Girl_grayscale.png) | ![Binary](images/output/png/The-Afghan-Girl_binary.png) |
 
 ---
 
 ## Desafios encontrados e aprendizados
 
-| Desafio                                                            | Como foi resolvido                                                                                                               |
-| :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| **Processar imagens sem bibliotecas externas**               | Adoção dos formatos Netpbm ASCII (`PPM P3` e `PGM P2`), permitindo leitura e escrita direta em texto puro                  |
-| **Visualizar arquivos `.ppm` e `.pgm`**                  | Implementação de um gravador `.png` próprio em `src/image_writer.py` usando apenas `struct` e `zlib` nativos          |
-| **Importação de módulos em `tests/test_processing.py`** | Ajuste do `sys.path` com o diretório raiz do projeto para permitir execução direta pelo VS Code ou terminal                 |
-| **Organização modular do código**                         | Separação de responsabilidades em leitura (`image_reader`), processamento (`image_processor`) e escrita (`image_writer`) |
+| Desafio | Como foi resolvido |
+| :--- | :--- |
+| **Processar imagens sem bibliotecas externas** | Adoção dos formatos Netpbm ASCII (`PPM P3` e `PGM P2`), permitindo leitura e escrita direta em texto puro |
+| **Visualizar arquivos `.ppm` e `.pgm`** | Implementação de um gravador `.png` próprio em `src/image_writer.py` usando apenas `struct` e `zlib` nativos |
+| **Importação de módulos em `tests/test_processing.py`** | Ajuste do `sys.path` com o diretório raiz do projeto para permitir execução direta pelo VS Code ou terminal |
+| **Organização modular do código** | Separação de responsabilidades em leitura (`image_reader`), processamento (`image_processor`) e escrita (`image_writer`) |
 
 **Principais aprendizados:**
 

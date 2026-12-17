@@ -16,13 +16,14 @@ Projeto desenvolvido como **Desafio de Projeto da DIO (Digital Innovation One)**
 
 1. [Conceitos estudados](#conceitos-estudados)
 2. [Ambiente e tecnologias](#ambiente-e-tecnologias)
-3. [Estrutura do projeto](#estrutura-do-projeto)
+3. [Estrutura do repositório](#estrutura-do-repositório)
 4. [Critérios de análise](#critérios-de-análise)
 5. [Como executar](#como-executar)
 6. [Resultados](#resultados)
 7. [Prevenção e resposta](#prevenção-e-resposta)
 8. [Aprendizados e limitações](#aprendizados-e-limitações)
 9. [Referências](#referências)
+10. [Autor](#autor)
 
 ---
 
@@ -38,6 +39,8 @@ Projeto desenvolvido como **Desafio de Projeto da DIO (Digital Innovation One)**
 
 A enumeração de usuários ocorre quando um sistema revela quais contas existem. Uma aplicação que exibe mensagens diferentes para usuário inexistente e senha incorreta pode expor essa informação. A amostra não contém mensagens de erro e, portanto, não permite avaliar essa exposição.
 
+---
+
 ## Ambiente e tecnologias
 
 | Componente | Papel no desafio |
@@ -48,15 +51,26 @@ A enumeração de usuários ocorre quando um sistema revela quais contas existem
 | Python 3.12 | Processamento local com os módulos nativos `csv`, `collections`, `datetime` e `pathlib` |
 | unittest | Verificação das regras com casos reproduzíveis |
 
-## Estrutura do projeto
+---
 
-| Arquivo | Conteúdo |
-| :--- | :--- |
-| [dados/eventos.csv](dados/eventos.csv) | Eventos sintéticos de autenticação |
-| [src/analisar.py](src/analisar.py) | Agrupamento, contagem e classificação |
-| [resultados/resumo.csv](resultados/resumo.csv) | Indicadores por intervalo, serviço e origem |
-| [tests/test_analise.py](tests/test_analise.py) | Testes automatizados |
-| [TESTES.md](TESTES.md) | Casos, resultados esperados e conferência manual |
+## Estrutura do repositório
+
+```text
+Simulando um Ataque de Brute Force/
+├── dados/
+│   └── eventos.csv           # Eventos sintéticos de autenticação
+├── resultados/
+│   └── resumo.csv            # Indicadores por intervalo, serviço e origem
+├── src/
+│   └── analisar.py           # Agrupamento, contagem e classificação
+├── tests/
+│   └── test_analise.py       # Testes automatizados
+├── .gitignore                # Arquivos ignorados pelo Git
+├── README.md                 # Documentação do projeto
+└── TESTES.md                 # Casos, resultados esperados e conferência manual
+```
+
+---
 
 ## Critérios de análise
 
@@ -72,6 +86,8 @@ O script separa os eventos por **serviço, origem e intervalo fixo de cinco minu
 | Sem alerta | Nenhum dos dois padrões de concentração ou distribuição foi atingido |
 
 Os dois padrões podem coexistir. Os limites foram escolhidos para facilitar a conferência manual. Em um ambiente real, a equipe precisaria calibrá-los com o histórico de cada serviço.
+
+---
 
 ## Como executar
 
@@ -105,6 +121,8 @@ No **FTP**, verificaria se algum cliente está usando uma credencial desatualiza
 
 O **DVWA da origem D** serve como controle. Uma falha seguida de sucesso fica abaixo do limite. Esse caso mostra por que contar apenas sucessos posteriores a qualquer erro geraria um alerta adicional.
 
+---
+
 ## Prevenção e resposta
 
 | Cenário | Medida preventiva | Verificação defensiva |
@@ -115,11 +133,15 @@ O **DVWA da origem D** serve como controle. Uma falha seguida de sucesso fica ab
 
 A migração para um canal criptografado protege o tráfego. Ainda é necessário proteger a autenticação. Ao registrar eventos, evite guardar senhas, tokens ou identificadores de sessão em texto claro.
 
+---
+
 ## Aprendizados e limitações
 
 A escolha do indicador muda a conclusão. Uma regra baseada apenas em cinco falhas por conta deixaria o caso SMB passar despercebido. A contagem distinta de contas evidencia esse padrão.
 
 O agrupamento também tem limites. Três falhas às 10h04 e duas às 10h05 caem em intervalos diferentes. Uma evolução seria comparar o resultado atual com uma janela móvel e medir quantos alertas adicionais exigiriam revisão. Outra seria importar o CSV de saída no Power BI para comparar os serviços por período.
+
+---
 
 ## Referências
 

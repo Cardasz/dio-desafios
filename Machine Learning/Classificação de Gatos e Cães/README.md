@@ -24,6 +24,7 @@ Projeto desenvolvido como **Desafio de Projeto da DIO (Digital Innovation One)**
 8. [Desafios encontrados e aprendizados](#desafios-encontrados-e-aprendizados)
 9. [Limitações e próximos passos](#limitações-e-próximos-passos)
 10. [Referências](#referências)
+11. [Autor](#autor)
 
 ---
 
@@ -31,7 +32,7 @@ Projeto desenvolvido como **Desafio de Projeto da DIO (Digital Innovation One)**
 
 **Transfer Learning** (aprendizado por transferência) consiste em reaproveitar o conhecimento de uma rede neural já treinada em uma tarefa grande para resolver uma tarefa nova, normalmente com menos dados e menos tempo de treino.
 
-Uma rede convolucional treinada na **ImageNet** (mais de 1 milhão de imagens, 1.000 classes) já aprendeu a reconhecer bordas, texturas, formas e partes de objetos nas suas primeiras camadas. Em vez de treinar uma rede do zero, o projeto reutiliza essas camadas como **extrator de características** e treina apenas uma pequena "cabeça" de classificação para a nossa tarefa binária.
+Uma rede convolucional treinada na **ImageNet** (mais de 1 milhão de imagens, 1.000 classes) já aprendeu a reconhecer bordas, texturas, formas e partes de objetos nas suas primeiras camadas. Em vez de treinar uma rede do zero, o projeto reutiliza essas camadas como **extrator de características** e treina apenas uma pequena "cabeça" de classificação para a tarefa binária.
 
 O treinamento foi dividido em duas fases:
 
@@ -49,7 +50,7 @@ No *fine-tuning* usa-se um learning rate bem menor para ajustar os pesos pré-tr
 - **Nome:** Cats vs Dogs (Microsoft Research / Asirra), pasta `PetImages`.
 - **Classes:** `Cat` (gato) e `Dog` (cão).
 - **Quantidade:** **23.422 imagens válidas** após a limpeza de arquivos corrompidos.
-- **Pré-processamento:** redimensionamento para **160 × 160 px** e normalização com `preprocess_input` da MobileNetV2 (valores entre -1 e 1).
+- **Pré-processamento:** redimensionamento para **160 x 160 px** e normalização com `preprocess_input` da MobileNetV2 (valores entre -1 e 1).
 
 | Conjunto | Imagens | Proporção | Uso |
 | :--- | :-: | :-: | :--- |
@@ -82,12 +83,12 @@ O treinamento foi executado **localmente em CPU**, dentro do VS Code. O notebook
 ## Arquitetura do modelo
 
 ```text
-Entrada (160 × 160 × 3)
-  └─ Data Augmentation ........ RandomFlip (horizontal) + RandomRotation (0.1)
-      └─ MobileNetV2 ......... include_top=False, pesos da ImageNet → (5 × 5 × 1280)
-          └─ GlobalAveragePooling2D → (1280)
-              └─ Dropout (0.2)
-                  └─ Dense (1, sigmoid) → probabilidade de ser "Dog"
+Entrada (160 x 160 x 3)
+  └── Data Augmentation ........ RandomFlip (horizontal) + RandomRotation (0.1)
+      └── MobileNetV2 .......... include_top=False, pesos da ImageNet -> (5 x 5 x 1280)
+          └── GlobalAveragePooling2D -> (1280)
+              └── Dropout (0.2)
+                  └── Dense (1, sigmoid) -> probabilidade de ser "Dog"
 ```
 
 | Item | Valor |
@@ -109,21 +110,21 @@ A *data augmentation* e o *dropout* atuam **apenas durante o treino**. Na avalia
 ## Estrutura do repositório
 
 ```text
-📦 Machine Learning
- ┣ 📂 data
- ┃ ┣ 📂 raw              # Dataset original (PetImages/Cat e Dog) — não versionado
- ┃ ┗ 📂 processed        # Reservada para dados processados — não versionada
- ┣ 📂 images             # Gráficos gerados pelo notebook e usados neste README
- ┣ 📂 models             # Modelo treinado (.keras) — não versionado (gerado pelo notebook)
- ┣ 📂 notebooks
- ┃ ┗ 📜 transfer_learning.ipynb   # Pipeline completo: dados, treino, avaliação e gráficos
- ┣ 📂 src
- ┃ ┣ 📜 data_loader.py   # Carga, divisão treino/validação/teste e pré-processamento
- ┃ ┣ 📜 model.py         # Construção do modelo (base pré-treinada + cabeça)
- ┃ ┗ 📜 train.py         # Compilação e treinamento
- ┣ 📜 requirements.txt   # Dependências do projeto
- ┣ 📜 .gitignore
- ┗ 📜 README.md
+Classificação de Gatos e Cães/
+├── data/
+│   ├── raw/              # Dataset original (PetImages/Cat e Dog) — não versionado
+│   └── processed/        # Reservada para dados processados — não versionada
+├── images/               # Gráficos gerados pelo notebook e usados neste README
+├── models/               # Modelo treinado (.keras) — não versionado (gerado pelo notebook)
+├── notebooks/
+│   └── transfer_learning.ipynb   # Pipeline completo: dados, treino, avaliação e gráficos
+├── src/
+│   ├── data_loader.py    # Carga, divisão treino/validação/teste e pré-processamento
+│   ├── model.py          # Construção do modelo (base pré-treinada + cabeça)
+│   └── train.py          # Compilação e treinamento
+├── .gitignore
+├── requirements.txt      # Dependências do projeto
+└── README.md
 ```
 
 ---
@@ -134,7 +135,7 @@ A *data augmentation* e o *dropout* atuam **apenas durante o treino**. Na avalia
 
 ```bash
 git clone https://github.com/Cardasz/dio-desafios.git
-cd dio-desafios/"Machine Learning"
+cd "dio-desafios/Machine Learning/Classificação de Gatos e Cães"
 ```
 
 **2. Crie o ambiente virtual e instale as dependências** (Python 3.10 a 3.12)
@@ -158,7 +159,7 @@ data/raw/PetImages/
 
 **4. Remova as imagens corrompidas**
 
-O dataset original contém arquivos inválidos. Execute (a partir da pasta `notebooks/`):
+O dataset original contém arquivos inválidos. Execute a partir da pasta `notebooks/`:
 
 ```python
 from pathlib import Path
@@ -204,7 +205,7 @@ Abra `notebooks/transfer_learning.ipynb` no VS Code, selecione o kernel `.venv` 
 ### Evolução por época
 
 | Época | Fase | Acc. treino | Loss treino | Acc. validação | Loss validação |
-| :-: | :-: | :-: | :-: | :-: | :-: |
+| :-: | :--- | :-: | :-: | :-: | :-: |
 | 1 | Extração | 0,9601 | 0,1059 | 0,9803 | 0,0533 |
 | 2 | Extração | 0,9738 | 0,0712 | 0,9833 | 0,0541 |
 | 3 | Extração | 0,9753 | 0,0661 | 0,9824 | 0,0493 |
@@ -227,9 +228,9 @@ As épocas 1 a 5 (eixo x de 0 a 4) correspondem à *feature extraction*; a parti
 **Análise:**
 
 - Na fase 1, a validação ficou **acima** do treino. Isso é esperado: durante o treino, o *dropout* e a *data augmentation* deixam a tarefa mais difícil, enquanto na validação o modelo é avaliado sem essas perturbações.
-- Já na primeira época o modelo atingiu cerca de 98% de validação, o que mostra o poder das características aprendidas na ImageNet.
+- Já na primeira época o modelo atingiu cerca de 98% de validação, demonstrando a eficácia das características aprendidas na ImageNet.
 - O *fine-tuning* trouxe um ganho **modesto, porém consistente**: a validação passou de 98,07% (fim da fase 1) para 98,59% (aumento de cerca de 0,5 ponto percentual), e a loss de treino caiu de 0,0620 para 0,0327.
-- Ao final, treino (98,85%) e validação (98,59%) ficaram próximos, sem sinal forte de *overfitting*. A loss de validação oscilou entre as épocas 7 e 10, indicando que poucas épocas adicionais já trariam retorno pequeno.
+- Ao final, treino (98,85%) e validação (98,59%) ficaram próximos, sem sinal forte de *overfitting*. A loss de validação oscilou entre as épocas 7 e 10, indicando retorno decrescente para épocas adicionais.
 
 ### Matriz de confusão (conjunto de teste)
 
@@ -240,7 +241,7 @@ As épocas 1 a 5 (eixo x de 0 a 4) correspondem à *feature extraction*; a parti
 | **Real: Cat** | 1.167 | 14 |
 | **Real: Dog** | 14 | 1.153 |
 
-Foram **28 erros em 2.348 imagens** (1,19%), distribuídos de forma equilibrada: 14 gatos classificados como cães e 14 cães classificados como gatos. Precisão e *recall* ficaram em torno de **98,8%** nas duas classes, ou seja, o modelo não favorece nenhuma delas.
+Foram **28 erros em 2.348 imagens** (1,19%), distribuídos de forma equilibrada: 14 gatos classificados como cães e 14 cães classificados como gatos. Precisão e *recall* ficaram em torno de **98,8%** nas duas classes.
 
 ### Exemplos de predições
 
@@ -257,29 +258,29 @@ Nas 9 imagens de exemplo do conjunto de teste, todas as previsões estão corret
 | **Python não encontrado** no terminal do VS Code (atalho da Microsoft Store) | Instalação do Python 3.12 com a opção *Add python.exe to PATH* e reinício do VS Code |
 | **Ativação do `.venv` no PowerShell** | Uso do `Activate.ps1` e ajuste da política de execução de scripts |
 | **Avisos do Pylance** em `tensorflow.keras` | Seleção do interpretador do `.venv` e uso de `import keras` diretamente |
-| **`ModuleNotFoundError: importlib_resources`** ao usar o `tensorflow-datasets` | Instalação do pacote e inclusão no `requirements.txt` |
+| **`ModuleNotFoundError: importlib_resources`** ao usar `tensorflow-datasets` | Instalação do pacote e inclusão no `requirements.txt` |
 | **Timeout no download automático** (`download.microsoft.com`) via `tfds.load` | Download manual do dataset e troca para `keras.utils.image_dataset_from_directory` |
 | **Imagens corrompidas** no `PetImages` | Etapa de validação e remoção de arquivos inválidos com Pillow |
-| **Avaliação inconsistente:** o `evaluate` dava 98,81%, mas o relatório de classificação mostrava ~52% | O dataset é embaralhado a cada passada; rótulos reais e previsões passaram a ser coletados **no mesmo loop** |
+| **Avaliação inconsistente:** `evaluate` dava 98,81%, mas relatório mostrava ~52% | O dataset é embaralhado a cada passada; rótulos reais e previsões passaram a ser coletados **no mesmo loop** |
 | **Treino lento em CPU** | Uso de poucas épocas, base congelada na fase 1 e possibilidade de rodar no Colab |
 
 **Principais aprendizados:**
 
-- Transfer Learning entrega resultados muito altos com pouco treino: a base congelada, com apenas 1.281 parâmetros treináveis, já passou de 98% de validação.
-- O *fine-tuning* exige learning rate baixo e rende ganhos pequenos quando a base já é boa.
-- Métricas precisam ser **cruzadas entre si**: o conflito entre `evaluate` e matriz de confusão revelou um erro de código, e não do modelo.
-- Documentar os problemas do ambiente (PATH, dependências, rede) faz parte de um projeto reprodutível.
+- Transfer Learning entrega resultados elevados com pouco treino: a base congelada, com apenas 1.281 parâmetros treináveis, já passou de 98% de validação.
+- O *fine-tuning* exige learning rate baixo e rende ganhos incrementais quando a base já é forte.
+- Métricas precisam ser cruzadas entre si: o conflito entre `evaluate` e matriz de confusão revelou um erro de avaliação no código, não do modelo.
+- Documentar problemas de ambiente (PATH, dependências, rede) torna o projeto reproduzível.
 
 ---
 
 ## Limitações e próximos passos
 
-- **Conjuntos fixos:** validação e teste foram obtidos por `take`/`skip` de um dataset embaralhado a cada iteração. Para garantir conjuntos fixos e totalmente disjuntos, o ideal é separá-los uma única vez (por exemplo, com `shuffle=False` ou salvando listas de arquivos).
+- **Conjuntos fixos:** validação e teste foram obtidos por `take`/`skip` de um dataset embaralhado a cada iteração. Para garantir conjuntos fixos e totalmente disjuntos, o ideal é separá-los uma única vez (`shuffle=False` ou listas salvas de arquivos).
 - Testar outras bases pré-treinadas (EfficientNet, ResNet50) e comparar resultados.
 - Treinar com mais épocas e `EarlyStopping`.
-- Avaliar o modelo com **fotos próprias** (distribuição diferente do dataset).
+- Avaliar o modelo com fotos próprias (distribuição diferente do dataset).
 - Analisar as 28 imagens erradas e aplicar técnicas de interpretabilidade (Grad-CAM).
-- Exportar o modelo para uso em aplicações (TensorFlow Lite) e criar um script de inferência.
+- Exportar o modelo para TensorFlow Lite e criar um script de inferência.
 
 ---
 
