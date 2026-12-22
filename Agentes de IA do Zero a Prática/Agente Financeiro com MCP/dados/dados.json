@@ -1,0 +1,116 @@
+{
+  "data": "2026-09-25",
+  "contas": [
+    [
+      "Corrente",
+      11000,
+      10000,
+      null
+    ],
+    [
+      "Poupança",
+      21000,
+      20000,
+      null
+    ],
+    [
+      "Cartão",
+      41000,
+      null,
+      null
+    ],
+    [
+      "Cartão empresarial",
+      502000,
+      null,
+      498000
+    ]
+  ],
+  "movimentos": [
+    [
+      25,
+      "Café Aurora",
+      "Alimentação",
+      1000,
+      0,
+      true
+    ],
+    [
+      24,
+      "Mercado Central",
+      "Alimentação",
+      4250,
+      2
+    ],
+    [
+      23,
+      "Metrô",
+      "Transporte",
+      450,
+      0
+    ],
+    [
+      22,
+      "Bistrô Verde",
+      "Alimentação",
+      2300,
+      2
+    ],
+    [
+      21,
+      "Pagamento da fatura",
+      "Dívidas",
+      8000,
+      0
+    ],
+    [
+      20,
+      "Reserva mensal",
+      "Transferências",
+      5000,
+      0
+    ],
+    [
+      19,
+      "Cinema Praça",
+      "Lazer",
+      1600,
+      2
+    ],
+    [
+      18,
+      "Táxi Centro",
+      "Transporte",
+      1750,
+      3
+    ],
+    [
+      17,
+      "Padaria Sol",
+      "Alimentação",
+      850,
+      0
+    ],
+    [
+      16,
+      "Salário",
+      "Receitas",
+      -25000,
+      0
+    ],
+    [
+      15,
+      "Rendimento",
+      "Receitas",
+      -200,
+      1
+    ],
+    [
+      14,
+      "Livraria Horizonte",
+      "Lazer",
+      2100,
+      2
+    ]
+  ]
+}

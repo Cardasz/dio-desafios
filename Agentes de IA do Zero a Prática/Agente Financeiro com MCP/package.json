@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "node src/backend/servidor.mjs --sandbox",
+    "offline": "node src/backend/servidor.mjs",
+    "demo": "node scripts/demo.mjs",
+    "test": "node --test --test-concurrency=1 testes/testes.mjs testes/testes-sandbox.mjs testes/testes-ia.mjs",
+    "entrega": "python -B scripts/empacotar.py"
+  },
+  "dependencies": {
+    "@node-llama-cpp/win-x64": "^3.22.4",
+    "node-llama-cpp": "^3.22.4",
+    "stdout-update": "4.0.1"
+  }
+}

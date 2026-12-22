@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astra Finance</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="star" viewBox="0 0 48 48"><path fill="currentColor" stroke="none" d="M24 0Q26 22 48 24Q26 26 24 48Q22 26 0 24Q22 22 24 0"/><circle cx="39" cy="8" r="4" stroke="none" fill="currentColor"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M20 9V6H5a2 2 0 0 1 0-4h12v4M3 4v15q0 2 2 2h15v-5"/><rect x="14" y="10" width="8" height="6" rx="2"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 7h17l-5-5M21 17H4l5 5"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8Z"/></symbol>
+<symbol id="bank" viewBox="0 0 24 24"><path d="M2 8l10-6 10 6zM5 11v7m7-7v7m7-7v7M2 21h20"/></symbol>
+</defs></svg>
+<aside id="side">
+<div class="brand"><svg><use href="#star"/></svg>Astra <span>Finance</span><button id="close" aria-label="Fechar menu">×</button></div>
+<button id="novo">＋ &nbsp; Nova conversa</button>
+<h2>Histórico</h2><nav id="history"></nav>
+<footer><b>AF</b><div>Astra Finance<small>Ambiente de testes</small></div></footer>
+</aside>
+<main>
+<header><button id="menu" aria-label="Abrir menu">☰</button>Assistente financeiro <small>● &nbsp; Demonstração local</small></header>
+<section id="scroll">
+<div id="welcome">
+<div class="orb"><svg><use href="#star"/></svg></div>
+<h1>Olá, sou a Astra.</h1>
+<p>O que você quer entender sobre suas finanças?</p>
+<div class="grid">
+<button data-q="Qual é o meu saldo?"><svg><use href="#wallet"/></svg>Consultar saldo</button>
+<button data-q="Mostrar minhas contas"><svg><use href="#bank"/></svg>Minhas contas</button>
+<button data-q="Ver as últimas cinco transações"><svg><use href="#list"/></svg>Últimas transações</button>
+<button data-q="Resumir meus gastos por categoria"><svg><use href="#chart"/></svg>Gastos por categoria</button>
+<button data-q="Quanto gastei com alimentação?"><svg><use href="#wallet"/></svg>Alimentação</button>
+<button data-q="Quais são os três padrões de gastos?"><svg><use href="#chart"/></svg>Padrões de gastos</button>
+</div>
+<button class="info" data-q="O que é um Item na Pluggy?">Como funciona a conexão com um banco?</button>
+</div>
+<article aria-live="polite"></article>
+</section>
+<form><div class="composer"><textarea rows="1" maxlength="400" aria-label="Pergunta" placeholder="Pergunte à Astra…"></textarea><button aria-label="Enviar pergunta" disabled>↑</button></div>
+<small>Dados fictícios de 25/09/2026 · MCP local · Somente leitura</small></form>
+</main><script src="app.js"></script></body></html>

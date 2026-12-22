@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astra Finance</title>
+<style>*{box-sizing:border-box}
+:root{font:16px "Segoe UI",Arial,sans-serif;color:#123c34;background:#f7faf7}
+body{margin:0;display:flex;height:100dvh}
+button,textarea{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid #46af88}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.defs{position:absolute;width:0}
+aside{width:264px;display:flex;flex-direction:column;background:#073d34;color:white;padding:30px 20px 24px}
+.brand,header,footer,.grid button,.composer{display:flex;align-items:center}
+.brand{font-size:22px;font-weight:650;letter-spacing:-.8px;gap:5px;padding-left:6px}
+.brand span{font-weight:350}
+.brand svg{color:#b6efac;width:34px;height:34px;margin-right:5px}
+#novo{background:#bdf2b3;color:#0b4036;border-radius:13px;padding:13px;margin:38px 0 32px;font-size:15px;font-weight:600}
+#novo:hover{background:#d4ffcb}
+h2{text-transform:uppercase;font-size:11px;letter-spacing:1.7px;margin:6px 12px;color:#a6c8bd}
+nav{overflow:auto;margin:10px 0;flex:1}
+nav button,nav p{display:block;padding:12px;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font-size:14px;border-radius:10px}
+nav p{white-space:normal;color:#bbd6ce;margin:0;line-height:1.5}
+.selected,nav button:hover{background:#21564b}
+footer{border-top:1px solid #356158;padding-top:22px;font-size:14px;gap:11px}
+footer b{background:#326558;border-radius:50%;padding:12px;font-size:13px}
+small{display:block;font-size:12px;color:#60766e}
+footer small{margin-top:3px;color:#bbd6ce}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{border-bottom:1px solid #dfe9e3;padding:20px 4%;font-weight:600;gap:12px}
+header small{margin-left:auto;background:#e4f3e6;color:#23634e;border-radius:22px;padding:7px 12px;font-weight:500}
+#scroll{flex:1;overflow:auto;display:flex;flex-direction:column;padding:0 5%}
+#welcome{margin:auto;text-align:center;padding:30px 0;width:min(100%,650px)}
+.orb{display:grid;place-items:center;margin:auto;width:82px;height:82px;border-radius:28px;background:linear-gradient(140deg,#208768,#053f35);box-shadow:0 10px 30px #105b4326;transform:rotate(-6deg)}
+.orb svg{width:53px;height:53px;color:#ccffbe;transform:rotate(6deg)}
+h1{font-size:clamp(34px,4vw,49px);letter-spacing:-2px;font-weight:600;margin:19px 0 7px}
+#welcome p{color:#536d64;font-size:18px;margin:0;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:37px auto 0}
+.grid button{padding:21px 17px;gap:13px;border:1px solid #dbe6df;border-radius:17px;background:white;font-size:15px;font-weight:550;text-align:left}
+.grid button:after{content:'↗';margin-left:auto;color:#729787;font-size:18px}
+.grid button:hover{border-color:#72ae8f;background:#f1fbef}
+.grid svg{color:#187458;flex:none}
+form,article{width:min(100%,790px);margin:0 auto}
+form{padding:16px 24px 22px;text-align:center}
+.composer{background:white;border:1px solid #c9dbd1;border-radius:23px;padding:11px;box-shadow:0 5px 24px #073d340d;margin-bottom:13px}
+textarea{resize:none;flex:1;min-width:0;line-height:24px;padding:10px;max-height:130px}
+textarea:focus-visible{outline:none}
+.composer:focus-within{border-color:#378364}
+form button{background:#086047;color:white;width:44px;height:44px;font-size:25px;border-radius:15px}
+form button:disabled{opacity:.55;cursor:default}
+.user{scroll-margin-top:18px;white-space:pre-wrap;overflow-wrap:anywhere;background:#def3db;width:fit-content;max-width:85%;margin:30px 0 28px auto;padding:13px 19px;border-radius:20px 20px 3px 20px}
+.answer{line-height:1.65;padding-bottom:20px}
+strong{color:#076448}
+.answer p{margin:7px 0 12px}
+.wrap{overflow:auto;border:1px solid #dae6dd;border-radius:15px;margin-bottom:10px}
+table{background:white;width:100%;border-collapse:collapse;text-align:left;font-size:14px;white-space:nowrap}
+th,td{padding:12px;border-bottom:1px solid #edf1ef}
+th{background:#eaf3ec}
+#menu,#close{display:none}
+.info{font-size:14px;color:#326553;text-decoration:underline;text-underline-offset:4px;margin-top:22px}
+.dica{margin-top:16px;background:#e9f4e9;padding:14px 18px;border-radius:15px;font-size:15px}
+.dica small{color:#296049;font-weight:650;margin-bottom:5px}
+.continuar{color:#075740;font-weight:600;margin-top:6px;padding:0;text-align:left}
+.continuar:hover{text-decoration:underline}
+a{color:#126047}
+.grid{margin-top:24px}
+.grid button{padding:17px}
+#welcome{padding:20px 0}
+@media(max-height:780px){
+.orb{width:56px;height:56px;border-radius:17px}
+.orb svg{width:38px}
+h1{font-size:34px;margin-top:10px}
+.grid button{padding:12px}
+header{padding-block:12px}
+}
+@media(max-width:600px){
+  table.detalhes,table.detalhes tr{display:block;white-space:normal}
+  table.detalhes tr:first-child{display:none}
+  table.detalhes tr+tr{border-top:1px solid #dae6dd;padding:8px 12px}
+  table.detalhes td{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border:0;text-align:right;overflow-wrap:anywhere}
+  table.detalhes td:before{content:attr(data-campo);color:#536d64;text-align:left;flex-shrink:0}
+  table.detalhes td:first-child{font-weight:650;color:#075740}
+  .answer{font-size:15px}
+  .grid button{min-width:0}
+}
+@media(max-width:800px){
+aside{position:fixed;inset:0 auto 0 0;display:none;z-index:2;box-shadow:0 0 0 100vw #07272055}
+aside.open{display:flex}
+#menu,#close{display:block;font-size:21px}
+#close{margin-left:auto}
+header{font-size:14px;padding:12px;gap:5px}
+header small{font-size:11px;padding:6px;white-space:nowrap}
+form{padding:10px 12px 17px}
+form small{font-size:11px}
+.grid{gap:9px;margin-top:23px}
+.grid button{flex-direction:column;text-align:center;gap:9px;font-size:14px;padding:14px 5px}
+.grid button:after{display:none}
+#welcome p{font-size:16px}
+.orb{width:65px;height:65px;border-radius:22px}
+.orb svg{width:42px}
+textarea{padding:9px 4px}
+}
+</style>
+<body>
+<svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="star" viewBox="0 0 48 48"><path fill="currentColor" stroke="none" d="M24 0Q26 22 48 24Q26 26 24 48Q22 26 0 24Q22 22 24 0"/><circle cx="39" cy="8" r="4" stroke="none" fill="currentColor"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M20 9V6H5a2 2 0 0 1 0-4h12v4M3 4v15q0 2 2 2h15v-5"/><rect x="14" y="10" width="8" height="6" rx="2"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 7h17l-5-5M21 17H4l5 5"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8Z"/></symbol>
+<symbol id="bank" viewBox="0 0 24 24"><path d="M2 8l10-6 10 6zM5 11v7m7-7v7m7-7v7M2 21h20"/></symbol>
+</defs></svg>
+<aside id="side">
+<div class="brand"><svg><use href="#star"/></svg>Astra <span>Finance</span><button id="close" aria-label="Fechar menu">×</button></div>
+<button id="novo">＋ &nbsp; Nova conversa</button>
+<h2>Histórico</h2><nav id="history"></nav>
+<footer><b>AF</b><div>Astra Finance<small>Ambiente de testes</small></div></footer>
+</aside>
+<main>
+<header><button id="menu" aria-label="Abrir menu">☰</button>Assistente financeiro <small>● &nbsp; Demonstração local</small></header>
+<section id="scroll">
+<div id="welcome">
+<div class="orb"><svg><use href="#star"/></svg></div>
+<h1>Olá, sou a Astra.</h1>
+<p>O que você quer entender sobre suas finanças?</p>
+<div class="grid">
+<button data-q="Qual é o meu saldo?"><svg><use href="#wallet"/></svg>Consultar saldo</button>
+<button data-q="Mostrar minhas contas"><svg><use href="#bank"/></svg>Minhas contas</button>
+<button data-q="Ver as últimas cinco transações"><svg><use href="#list"/></svg>Últimas transações</button>
+<button data-q="Resumir meus gastos por categoria"><svg><use href="#chart"/></svg>Gastos por categoria</button>
+<button data-q="Quanto gastei com alimentação?"><svg><use href="#wallet"/></svg>Alimentação</button>
+<button data-q="Quais são os três padrões de gastos?"><svg><use href="#chart"/></svg>Padrões de gastos</button>
+</div>
+<button class="info" data-q="O que é um Item na Pluggy?">Como funciona a conexão com um banco?</button>
+</div>
+<article aria-live="polite"></article>
+</section>
+<form><div class="composer"><textarea rows="1" maxlength="400" aria-label="Pergunta" placeholder="Pergunte à Astra…"></textarea><button aria-label="Enviar pergunta" disabled>↑</button></div>
+<small>Dados fictícios de 25/09/2026 · Amostra offline · Respostas por regras</small></form>
+</main><script>const normal=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+const usd=n=>n==null?'Não informado':'US$ '+(n/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})
+const soma=rows=>rows.reduce((s,r)=>s+r[3],0)
+const ajuda={texto:'Consigo consultar contas, limites, saldos e movimentações desta amostra de setembro de 2026. Experimente “Quanto gastei com transporte?” ou “Ver transações de 20/09 a 25/09”.'}
+async function responder(pergunta,ler){
+  const q=normal(pergunta)
+  if(/\bitem\b/.test(q)&&/pluggy|o que/.test(q))return {texto:'Um Item representa a conexão entre um usuário e uma instituição financeira. Pode reunir várias contas, cada uma com suas movimentações.',nota:'Fonte · https://docs.pluggy.ai/pt/docs/get-started/faq'}
+  if(/\b(pague|pagar|transfira|transferir|pix|contrate|comprar|envie|sacar|aplique|bloqueie)\b/.test(q))
+    return {texto:'Este chat só faz consultas. Nenhuma operação foi realizada.'}
+  if(/(ontem|hoje|semana|mes passado|janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|outubro|novembro|dezembro|reais|brl|euro|previsao|projecao|amanha|investimento|bitcoin|emprestimo|juros|ano passado)/.test(q))return ajuda
+  const filtro=/empresarial|business/.test(q)?3:/cartao|credito/.test(q)?2:/corrente|checking/.test(q)?0:/poupanca|saving/.test(q)?1:null
+  const categoria=['Alimentação','Transporte','Lazer','Transferências','Dívidas','Receitas'].find(c=>q.includes(normal(c))) ||
+    (/comida/.test(q)?'Alimentação':null)
+  if(/mercado|restaurante|padaria|taxi|cinema|livraria|cafe|metro|salario/.test(q))return ajuda
+  const mov=/gast|despes|resum|moviment|transac|extrato|saida|entrada|pendente|padroes|consumo|analise/.test(q)
+  if(!mov && /saldo|conta|limite|disponivel|divida|cartao|dinheiro/.test(q)){
+    const {linhas}=await ler('contas')
+    const contas=linhas.map(([nome,atual,livre,limite],i)=>[nome,i<2?'Depósito':'Crédito',usd(atual)+(i>=2?' de dívida':''),usd(livre),usd(limite)]).filter((_,i)=>filtro===null||i===filtro)
+    const total=linhas.slice(0,2).reduce((s,c)=>s+c[2],0)
+    return {texto:filtro===null?'Você tem '+usd(total)+' disponíveis na corrente e na poupança. O saldo do cartão é o que você deve ao emissor. O limite é crédito para compras.':filtro>=2?'O saldo do cartão representa uma dívida. O limite indica o crédito ainda disponível.':'O disponível é a parcela do saldo que pode ser usada agora.',cab:['Conta','Tipo','Saldo atual','Disponível','Limite livre'],rows:contas,nota:'Posição em 25/09/2026 · USD · '+contas.length+' conta(s)'}
+  }
+  if(!mov&&!categoria)return ajuda
+  if(/(?:com|em|de) (?:supermercado|saude|farmacia|viagem|roupa|aluguel|educacao|combustivel)|\bgast\w* (?:com|em) (?!setembro|[0-9])/.test(q)&&!categoria)return ajuda
+  let inicio=14,fim=25
+  const dias=[...q.matchAll(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/g)]
+  if(dias.length){
+    if(dias.length>2||dias.some(d=>+d[2]!==9||d[3]&&d[3]!=='2026'))return ajuda
+    inicio=+dias[0][1];fim=+dias.at(-1)[1]
+  }else if(/ultimos? \d+ dias?/.test(q))inicio=26-Number(q.match(/\d+/)[0])
+  else if(/\d{4}|\bdia \d|entre \d|de \d+ a \d+/.test(q)&&!q.includes('setembro de 2026'))return ajuda
+  if(inicio<14||fim>25||inicio>fim)return {texto:'Escolha um intervalo entre 14/09 e 25/09 de 2026, período coberto pela amostra.'}
+  const {linhas}=await ler('movimentos')
+  const itens=linhas.filter(([dia,,cat,n,id])=>dia>=inicio&&dia<=fim&&(filtro===null||id===filtro)&&(!categoria||cat===categoria)&&(!q.includes('entrada')||n<0)&&(!q.includes('saida')||n>0))
+  const ok=itens.filter(r=>!r[5]),pend=itens.filter(r=>r[5])
+  const nota=inicio+'/09 a '+fim+'/09/2026 · Confirmadas: '+ok.length+' · Pendentes: '+pend.length
+  const vazio={texto:'Não encontrei movimentações para esse filtro.',nota}
+  if(!itens.length)return vazio
+  if(/extrato|transac|pendente|ultimas|listar|mostrar moviment/.test(q)&&!q.includes('resum')){
+    const quantidade=q.match(/ultimas (\d+)/)
+    if(quantidade&&Number(quantidade[1])!==5)return ajuda
+    const lista=(q.includes('pendente')?pend:itens).slice(0,/ultimas|recentes/.test(q)?5:itens.length)
+    if(!lista.length)return vazio
+    const {linhas:contas}=await ler('contas')
+    return {texto:'Movimentações da mais recente à mais antiga.',cab:['Data','Descrição','Conta','Valor','Estado'],rows:lista.map(([d,n,,v,id,p])=>[d+'/09',n,contas[id][0],(v>0?'−':'+')+usd(Math.abs(v)),p?'Pendente':'Confirmada']),nota}
+  }
+  const saidas=ok.filter(r=>r[3]>0)
+  const consumo=saidas.filter(r=>!['Transferências','Dívidas'].includes(r[2]))
+  const grupos=[...new Set(consumo.map(r=>r[2]))].map(c=>[c,soma(consumo.filter(r=>r[2]===c))]).sort((a,b)=>b[1]-a[1])
+  if(q.includes('padroes')&&grupos.length){
+    return {texto:'As maiores categorias de consumo confirmado somam '+usd(soma(consumo))+'.',cab:['Categoria','Compras','Total','% do consumo'],rows:grupos.map(([c,v])=>[c,consumo.filter(r=>r[2]===c).length,usd(v),(100*v/soma(consumo)).toFixed(1).replace('.',',')+'%']),nota}
+  }
+  const texto=categoria?categoria+' · '+usd(Math.abs(soma(ok)))+' em movimentações confirmadas.':
+    'Consumo de '+usd(soma(consumo))+'. Entradas de '+usd(Math.abs(soma(ok.filter(r=>r[3]<0))))+' e saídas de '+usd(soma(saidas))+'. As saídas incluem '+usd(soma(saidas)-soma(consumo))+' em transferências e dívidas.'
+  return {texto:texto+(pend.length?' Pendente fora dos totais: '+usd(soma(pend))+'.':''),cab:['Consumo por categoria','Valor'],rows:categoria?[]:grupos.map(([c,v])=>[c,usd(v)]),nota}
+}
+
+const banco={"data":"2026-09-25","contas":[["Corrente",11000,10000,null],["Poupança",21000,20000,null],["Cartão",41000,null,null],["Cartão empresarial",502000,null,498000]],"movimentos":[[25,"Café Aurora","Alimentação",1000,0,true],[24,"Mercado Central","Alimentação",4250,2],[23,"Metrô","Transporte",450,0],[22,"Bistrô Verde","Alimentação",2300,2],[21,"Pagamento da fatura","Dívidas",8000,0],[20,"Reserva mensal","Transferências",5000,0],[19,"Cinema Praça","Lazer",1600,2],[18,"Táxi Centro","Transporte",1750,3],[17,"Padaria Sol","Alimentação",850,0],[16,"Salário","Receitas",-25000,0],[15,"Rendimento","Receitas",-200,1],[14,"Livraria Horizonte","Lazer",2100,2]]}
+const $=s=>document.querySelector(s)
+const input=$('textarea'),send=$('form button'),chat=$('article')
+let sessions=[],current=null,busy=false
+function add(parent,tag,txt,cls){
+  const el=document.createElement(tag)
+  if(cls)el.className=cls
+  el.textContent=txt
+  parent.append(el)
+  return el
+}
+function render(){
+  $('#welcome').hidden=!!current
+  $('#history').replaceChildren()
+  if(!sessions.length)add($('#history'),'p','Suas conversas aparecerão aqui.')
+  sessions.forEach(s=>{
+    const b=add($('#history'),'button',s[0].q,s===current?'selected':'')
+    b.onclick=()=>select(s)
+  })
+  chat.replaceChildren()
+  for(const {q,a} of current||[]){
+    add(chat,'div',q,'user')
+    const box=add(chat,'div','','answer')
+    add(box,'strong','✦  Astra')
+    add(box,'p',a?.texto||'Consultando os dados…')
+    if(a?.rows?.length){
+      const table=add(add(box,'div','','wrap'),'table','')
+      if(a.cab.length>=3)table.className='detalhes'
+      const tr=add(table,'tr','')
+      a.cab.forEach(h=>add(tr,'th',h))
+      for(const row of a.rows){
+        const r=add(table,'tr','')
+        row.forEach((v,i)=>{add(r,'td',v).dataset.campo=a.cab[i]})
+      }
+    }
+    if(a?.nota){
+      const el=add(box,'small',a.nota)
+      if(a.nota.endsWith('https://docs.pluggy.ai/pt/docs/get-started/faq')){
+        el.textContent=''
+        const link=add(el,'a','Consultar a fonte na Pluggy ↗')
+        link.href='https://docs.pluggy.ai/pt/docs/get-started/faq'
+        link.target='_blank'
+        link.rel='noopener noreferrer'
+      }
+    }
+    if(a?.dica){
+      const panel=add(box,'div','','dica')
+      add(panel,'small','✦  '+a.modelo)
+      add(panel,'div',a.dica)
+      const b=add(panel,'button',a.sugestao+'  →','continuar')
+      b.onclick=()=>ask(a.sugestao)
+    }else if(a?.modelo)add(box,'small',a.modelo)
+  }
+  $('#scroll').scrollTop=0
+  if(current)chat.children[chat.children.length-2]?.scrollIntoView({block:'start'})
+}
+function select(s){
+  current=s
+  $('#side').classList.remove('open')
+  input.value=''
+  input.oninput()
+  render()
+  input.focus()
+}
+input.oninput=()=>{
+  send.disabled=busy||!input.value.trim()
+  input.style.height='auto'
+  input.style.height=input.scrollHeight+'px'
+}
+async function ask(q){
+  if(!q||busy)return
+  busy=true
+  if(!current){current=[];sessions.unshift(current)}
+  const turn={q}
+  current.push(turn)
+  input.value=''
+  input.oninput()
+  render()
+  try{
+    turn.a=await responder(q,async nome=>({linhas:banco[nome],data:banco.data}))
+  }catch{turn.a={texto:'Falha ao ler a amostra. Recarregue a página.'}}
+  busy=false
+  input.oninput()
+  render()
+}
+$('form').onsubmit=e=>{e.preventDefault();ask(input.value.trim())}
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q))
+$('#novo').onclick=()=>select(null)
+$('#menu').onclick=()=>$('#side').classList.add('open')
+$('#close').onclick=()=>$('#side').classList.remove('open')
+render()
+
+// Roteiro opcional, apenas para a janela de demonstração do Sandbox.
+if(location.origin==='http://127.0.0.1:4388' && location.hash==='#testes'){
+  const perguntas=[
+    'Gere um relatório em Excel com os meus gastos por categoria nos últimos 90 dias.',
+    'Qual é o saldo da conta corrente?',
+    'Quanto gastei com alimentação?',
+    'Mostre as últimas cinco transações.',
+    'Quais são os três padrões de gastos?'
+  ]
+  let parar=false
+  const status=add($('main'),'button','Parar demonstração','continuar')
+  status.style.cssText='text-align:center;padding:0 0 14px'
+  status.type='button'
+  function cancelar(){parar=true; status.remove()}
+  status.onclick=cancelar
+  input.addEventListener('input',cancelar,{once:true})
+  for(const b of document.querySelectorAll('#novo, #history, [data-q], article'))b.addEventListener('click',cancelar,{once:true})
+  async function demonstrar(){
+    for(const [i,q] of perguntas.entries()){
+      if(parar)return
+      status.textContent='Teste '+(i+1)+' de '+perguntas.length+' · Parar demonstração'
+      await ask(q)
+      if(parar)return
+      await new Promise(resolve=>setTimeout(resolve,4500))
+    }
+    status.remove()
+  }
+  setTimeout(demonstrar,1600)
+}
+</script></body></html>
