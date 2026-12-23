@@ -19,9 +19,9 @@
 
 ## Sobre o Repositório
 
-Este repositório centraliza os projetos práticos, dashboards analíticos, modelagens dimensionais, experimentos de Machine Learning, estudos de Cibersegurança e resoluções de desafios de código desenvolvidos ao longo das formações e bootcamps da **[Digital Innovation One (DIO)](https://www.dio.me/)**.
+Este repositório centraliza os projetos práticos, dashboards analíticos, modelagens dimensionais, pipelines de Machine Learning, especificações de Agentes de IA, estudos de Cibersegurança e resoluções de desafios de código desenvolvidos ao longo das formações e bootcamps da **[Digital Innovation One (DIO)](https://www.dio.me/)**.
 
-O objetivo deste portfólio é documentar a evolução técnica em **Machine Learning, Business Intelligence, Análise de Dados, Inteligência Artificial Generativa, Cibersegurança e Lógica de Programação**, reunindo soluções reprodutíveis com documentação individual detalhada em cada subdiretório.
+O objetivo deste portfólio é documentar a evolução técnica em **Business Intelligence, Análise de Dados, Machine Learning, Agentes de IA, Inteligência Artificial Generativa, Cibersegurança e Lógica de Programação**, reunindo soluções reprodutíveis com documentação individual detalhada em cada subdiretório.
 
 ---
 
@@ -50,19 +50,24 @@ O objetivo deste portfólio é documentar a evolução técnica em **Machine Lea
 
 | Formação / Trilha | Projetos Documentados | Principais Competências |
 | :--- | :---: | :--- |
-| [Agentes de IA do Zero a Prática](#agentes-de-ia-do-zero-a-prática) | Em organização | Automação e desenvolvimento de agentes de IA |
+| [Agentes de IA do Zero a Prática](#agentes-de-ia-do-zero-a-prática) | 2 (+ índice central) | Detecção de anomalias (SHAP/SMOTE), engenharia de prompts, guardrails e escalonamento humano |
 | [Cibersegurança](#cibersegurança) | 2 | Resposta a incidentes em nuvem (GuardDuty), análise de logs em Python, testes automatizados |
 | [Formação Análise de Dados com Excel e IA](#formação-análise-de-dados-com-excel-e-ia) | 4 | Dashboards interativos, Excel avançado, HTML/CSS/JS + SVG nativo, engenharia de prompts |
 | [Formação Fundamentos de Inteligência Artificial](#formação-fundamentos-de-inteligência-artificial) | 1 | IA generativa aplicada à criação musical e engenharia de prompt |
 | [Formação Lógica de Programação](#formação-lógica-de-programação) | 20 scripts (10 Python + 10 JS) | Estruturas condicionais, laços, funções, strings e POO |
 | [Formação Power BI Analyst](#formação-power-bi-analyst) | 7 projetos (+ índice central) | Power Query (ETL), DAX, Star Schema (Kimball), UI/UX para BI, Analytics avançado |
-| [Machine Learning](#machine-learning) | 3 | Detecção de fraudes, Transfer Learning (MobileNetV2), visão computacional em Python puro |
+| [Machine Learning](#machine-learning) | 2 (+ índice central) | Transfer Learning (MobileNetV2), Fine-Tuning e visão computacional em Python puro |
 
 ---
 
 ## Agentes de IA do Zero a Prática
 
-Diretório reservado aos desafios e projetos práticos da formação **Agentes de IA do Zero a Prática**. A documentação detalhada dos projetos desta trilha será adicionada conforme os módulos forem consolidados.
+Entregas práticas combinando **engenharia de prompts orientada a regras de negócio e privacidade** para agentes conversacionais e **pipelines analíticos de detecção de anomalias** com explicabilidade. Consulte também o [índice central da trilha](<./Agentes de IA do Zero a Prática/README.md>).
+
+| Projeto | Foco e Recursos Principais | Documentação |
+| :--- | :--- | :---: |
+| **Detecção de Anomalias em Transações em Python** | Pipeline ponta a ponta sobre 284.807 transações (0,1727% fraudes) com atributos temporais causais, prevenção de *data leakage* via `Pipeline`/`ImbPipeline`, comparação entre Regressão Logística, Random Forest, XGBoost, LightGBM, *RandomUnderSampler* e *SMOTE*, ajuste de limiar (`0.5` vs. `0.3`) e explicabilidade global e local com **SHAP** (*Beeswarm* e *Waterfall*). | [Ver README](<./Agentes de IA do Zero a Prática/Detecção de Anomalias em Transações em Python/README.md>) |
+| **Projetando o Prompt de um Agente de Atendimento ao Cliente** | Especificação de sistema para agente de suporte via WhatsApp (loja online de eletrônicos e informática), cobrindo 4 fluxos (rastreio, troca/devolução, segunda via de nota fiscal e garantia), formatação mobile (máximo de 5 linhas), guardrails rígidos de privacidade e critérios de escalonamento humano. | [Ver README](<./Agentes de IA do Zero a Prática/Projetando o Prompt de um Agente de Atendimento ao Cliente/README.md>) |
 
 ---
 
@@ -162,19 +167,18 @@ Conjunto modular com **7 desafios de projeto** abrangendo ETL no Power Query, mo
 | 06 | **Análise de Vendas e Lucro (Sales Report)** | Dashboard de **3 páginas** sobre `Financial_Sample.xlsx` com foco em *Data Storytelling*, *bookmarks*, Árvore de Decomposição, *Waterfall* e mapas geográficos. | [Ver README](<./Formação Power BI Analyst/dio-powerbi-sales-report/README.md>) |
 | 07 | **Modelagem Dimensional Universitária (Star Schema)** | Conversão de um modelo OLTP universitário em esquema estrela (Kimball) focado no Professor, escrito em DBML (`dbdiagram.io`), com `Fato_Atividade_Docente` e 5 dimensões desnormalizadas. | [Ver README](<./Formação Power BI Analyst/dio-star-schema/README.md>) |
 
-> Nota: Os projetos 03, 04 e 06 evoluem progressivamente a partir da mesma base *Financial Sample* (de 3 para 4 e 9 páginas), demonstrando o avanço em visualização, navegação e recursos analíticos.
+> Nota: Os projetos 03, 04, 05 e 06 utilizam a base *Financial Sample*, evoluindo da modelagem dimensional em esquema estrela até relatórios multipáginas com recursos avançados de visualização e *Analytics*.
 
 ---
 
 ## Machine Learning
 
-Projetos de ponta a ponta cobrindo aprendizado supervisionado em bases desbalanceadas, *Deep Learning* com transferência de aprendizado e fundamentos matemáticos de visão computacional.
+Projetos de **Deep Learning / Visão Computacional** com *Transfer Learning* e fundamentos matemáticos de **pré-processamento de imagens** implementados em Python puro. Consulte também o [índice central da trilha](<./Machine Learning/README.md>).
 
 | Projeto | Foco e Recursos Principais | Documentação |
 | :--- | :--- | :---: |
-| **Detecção de Fraude em Transações de Cartão de Crédito** | Pipeline ponta a ponta sobre 284.807 transações (0,17% fraudes) com atributos temporais causais, prevenção de *data leakage* via `Pipeline`/`ImbPipeline`, comparação de 7 modelos (Regressão Logística, Random Forest, XGBoost, LightGBM, RUS e SMOTE), ajuste de limiar (`0.5` vs `0.3`) e explicabilidade global e local com **SHAP**. | [Ver README](<./Machine Learning/Detecção de Fraude/README.md>) |
-| **Transfer Learning com MobileNetV2 (Gatos e Cães)** | Classificação binária em **23.422 imagens** (`PetImages`) com MobileNetV2 pré-treinada na ImageNet em duas fases (*feature extraction* + *fine-tuning*), alcançando **98,81% de acurácia** no conjunto de teste (28 erros em 2.348 imagens). Código modularizado em `src/` + notebook Jupyter. | [Ver README](<./Machine Learning/Transfer Learning/README.md>) |
-| **Redução de Dimensionalidade em Imagens para Redes Neurais** | Implementação em **Python puro** (sem OpenCV, NumPy ou Pillow) da conversão de imagens `PPM (P3)` para escala de cinza (ITU-R BT.601) e binarização (*threshold = 128*), gravando saídas em `PGM (P2)` e exportando comparativos em `PNG` via `struct` e `zlib`, com testes automatizados via `assert`. | [Ver README](<./Machine Learning/Dimensionalidade em Imagens para Redes Neurais/README.md>) |
+| **Classificação de Gatos e Cães (Transfer Learning com MobileNetV2)** | Classificação binária em **23.422 imagens** (`PetImages`) com MobileNetV2 pré-treinada na ImageNet em duas fases (*feature extraction* + *fine-tuning*), alcançando **98,81% de acurácia** no conjunto de teste (28 erros em 2.348 imagens). Código modularizado em `src/` + notebook Jupyter. | [Ver README](<./Machine Learning/Classificação de Gatos e Cães/README.md>) |
+| **Redução de Dimensionalidade em Imagens** | Implementação em **Python puro** (sem OpenCV, NumPy ou Pillow) da conversão de imagens `PPM (P3)` para escala de cinza (ITU-R BT.601) e binarização (*thresholding*), gravando saídas em `PGM (P2)` e exportando comparativos em `PNG` via `struct` e `zlib`, com testes unitários via `assert`. | [Ver README](<./Machine Learning/Dimensionalidade em Imagens/README.md>) |
 
 ---
 
@@ -183,6 +187,14 @@ Projetos de ponta a ponta cobrindo aprendizado supervisionado em bases desbalanc
 ```text
 dio-desafios
 ├── Agentes de IA do Zero a Prática/
+│   ├── Detecção de Anomalias em Transações em Python/
+│   │   ├── deteccao_fraude_cartao.ipynb
+│   │   ├── deteccao_fraude_cartao.py
+│   │   └── README.md
+│   ├── Projetando o Prompt de um Agente de Atendimento ao Cliente/
+│   │   ├── prompt_do_agente_de_atendimento_ao_cliente.md
+│   │   └── README.md
+│   └── README.md
 ├── Cibersegurança/
 │   ├── Amazon GuardDuty/
 │   │   ├── PROMPT.md
@@ -235,9 +247,21 @@ dio-desafios
 │   ├── dio-star-schema/
 │   └── README.md
 ├── Machine Learning/
-│   ├── Detecção de Fraude/
-│   ├── Dimensionalidade em Imagens para Redes Neurais/
-│   └── Transfer Learning/
+│   ├── Classificação de Gatos e Cães/
+│   │   ├── data/
+│   │   ├── images/
+│   │   ├── models/
+│   │   ├── notebooks/
+│   │   ├── src/
+│   │   ├── requirements.txt
+│   │   └── README.md
+│   ├── Dimensionalidade em Imagens/
+│   │   ├── images/
+│   │   ├── src/
+│   │   ├── tests/
+│   │   ├── main.py
+│   │   └── README.md
+│   └── README.md
 ├── LICENSE
 └── README.md
 ```
@@ -253,7 +277,7 @@ dio-desafios
    ```
 2. **Acesse a pasta do projeto desejado:** cada diretório possui seu próprio `README.md` com pré-requisitos, instruções de execução, fontes de dados e evidências visuais.
 3. **Execução conforme a tecnologia:**
-   - **Python / Machine Learning / Cibersegurança:** scripts puros podem ser executados diretamente com `python <arquivo>.py`. Projetos com dependências externas (como `Transfer Learning`) incluem `requirements.txt` e notebook `.ipynb`. Datasets muito grandes não são versionados e possuem links oficiais de download no respectivo `README.md`.
+   - **Python / Machine Learning / Agentes de IA / Cibersegurança:** scripts puros podem ser executados diretamente com `python <arquivo>.py`. Projetos com dependências externas (como `Classificação de Gatos e Cães`) incluem `requirements.txt` e notebook `.ipynb`. Datasets muito grandes não são versionados e possuem links oficiais de download no respectivo `README.md`.
    - **JavaScript:** os desafios de lógica podem ser executados com `node "<arquivo>.js"`.
    - **Excel e Power BI:** abra os arquivos `.xlsx`, `.pbix` ou `.pbit` no Microsoft Excel ou Power BI Desktop.
    - **Dashboards Web:** o painel Porsche Sales Intelligence está publicado no GitHub Pages e também pode ser aberto localmente pelo navegador.

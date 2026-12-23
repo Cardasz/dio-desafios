@@ -56,10 +56,10 @@ Machine Learning/
 
 ## Projetos concluídos
 
-| # | Projeto | Principais Tecnologias e Conceitos | Pasta |
-| :-: | :--- | :--- | :--- |
-| **01** | **Classificação de Gatos e Cães (Transfer Learning)** | TensorFlow 2.22, Keras 3.16, MobileNetV2, *Fine-Tuning*, scikit-learn | [Acessar projeto](<./Classificação de Gatos e Cães/README.md>) |
-| **02** | **Redução de Dimensionalidade em Imagens** | Python puro (zero dependências), `PPM (P3)`, `PGM (P2)`, `PNG` via `struct`/`zlib`, ITU-R BT.601 | [Acessar projeto](<./Dimensionalidade em Imagens/README.md>) |
+|      #      | Projeto                                                        | Principais Tecnologias e Conceitos                                                                          | Pasta                                                            |
+| :----------: | :------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------- |
+| **01** | **Classificação de Gatos e Cães (Transfer Learning)** | TensorFlow 2.22, Keras 3.16, MobileNetV2, *Fine-Tuning*, scikit-learn                                     | [Acessar projeto](<./Classificação de Gatos e Cães/README.md>) |
+| **02** | **Redução de Dimensionalidade em Imagens**             | Python puro (zero dependências), `PPM (P3)`, `PGM (P2)`, `PNG` via `struct`/`zlib`, ITU-R BT.601 | [Acessar projeto](<./Dimensionalidade em Imagens/README.md>)      |
 
 ---
 
