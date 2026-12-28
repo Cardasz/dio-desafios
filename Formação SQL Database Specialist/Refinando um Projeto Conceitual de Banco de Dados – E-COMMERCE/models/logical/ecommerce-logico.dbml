@@ -1,0 +1,150 @@
+// Restrições entre linhas e domínios em docs/02 e docs/03.
+
+Table cliente {
+  id_cliente bigint [pk, not null, note: 'Positivo e estável · RN001']
+  endereco varchar(240) [not null, note: 'Texto simples não vazio · RN010']
+}
+
+Table pessoa_fisica {
+  id_cliente bigint [pk, not null, note: 'Positivo e estável · RN001']
+  cpf char(11) [unique, not null, note: 'CPF canônico validado · RN001']
+  nome varchar(240) [not null, note: 'Texto simples não vazio · RN001']
+}
+
+Table pessoa_juridica {
+  id_cliente bigint [pk, not null, note: 'Positivo e estável · RN001']
+  cnpj char(14) [unique, not null, note: 'CNPJ canônico validado · RN001']
+  razao_social varchar(240) [not null, note: 'Texto simples não vazio · RN001']
+}
+
+Table forma_pagamento {
+  id_forma_pagamento bigint [pk, not null, note: 'Positivo e estável · RN002']
+  id_cliente bigint [not null, note: 'Positivo e estável · RN002']
+  modalidade varchar(12) [not null, note: 'CARTAO, PIX, BOLETO · RN002']
+  token_cartao varchar(200) [note: 'Token opaco, somente cartão · RN013']
+  validade char(7) [note: 'AAAA-MM válido, somente cartão · RN013']
+  ativa boolean [not null, note: 'Verdadeiro ou falso · RN002']
+}
+
+Table pedido {
+  id_pedido bigint [pk, not null, note: 'Positivo e estável · RN005']
+  id_cliente bigint [not null, note: 'Positivo e estável · RN005']
+  comprado_em timestamp [not null, note: 'Instante UTC · RN005']
+  descricao varchar(240) [note: 'Texto simples não vazio · RN005']
+  status_pedido varchar(16) [not null, note: 'ABERTO, CONFIRMADO, CONCLUIDO, CANCELADO · RN005']
+  endereco_entrega varchar(240) [not null, note: 'Texto simples não vazio · RN010']
+  frete decimal(14,2) [not null, note: 'BRL ≥ 0 · RN010']
+  prazo_devolucao_dias smallint [not null, note: 'Dias corridos ≥ 0 · RN011']
+}
+
+Table entrega {
+  id_entrega bigint [pk, not null, note: 'Positivo e estável · RN004']
+  id_pedido bigint [not null, note: 'Positivo e estável · RN004']
+  codigo_rastreio varchar(80) [unique, not null, note: 'Código não vazio, sem espaços · RN004']
+  status_entrega varchar(16) [not null, note: 'PREPARANDO, ENVIADA, ENTREGUE, CANCELADA · RN004']
+  transportadora varchar(240) [note: 'Texto simples não vazio · RN004']
+  enviado_em timestamp [note: 'Instante UTC · RN015']
+  previsao_em timestamp [not null, note: 'Instante UTC · RN015']
+  entregue_em timestamp [note: 'Instante UTC · RN015']
+}
+
+Table pagamento {
+  id_pagamento bigint [pk, not null, note: 'Positivo e estável · RN014']
+  id_pedido bigint [not null, note: 'Positivo e estável · RN014']
+  id_forma_pagamento bigint [not null, note: 'Positivo e estável · RN014']
+  valor decimal(14,2) [not null, note: 'BRL > 0 · RN014']
+  status_pagamento varchar(20) [not null, note: 'PENDENTE, PAGO, PARCIAL_ESTORNADO, ESTORNADO, CANCELADO · RN014']
+}
+
+Table transacao {
+  referencia varchar(80) [pk, not null, note: 'Código não vazio, sem espaços · RN014']
+  id_pagamento bigint [not null, note: 'Positivo e estável · RN014']
+  operacao varchar(12) [not null, note: 'CAPTURA, ESTORNO · RN014']
+  resultado varchar(12) [not null, note: 'APROVADA, RECUSADA · RN014']
+  valor decimal(14,2) [not null, note: 'BRL > 0 · RN014']
+  ocorrido_em timestamp [not null, note: 'Instante UTC · RN014']
+}
+
+Table vendedor {
+  id_vendedor bigint [pk, not null, note: 'Positivo e estável · RN009']
+  razao_social varchar(240) [not null, note: 'Texto simples não vazio · RN009']
+  localidade varchar(240) [not null, note: 'Texto simples não vazio · RN009']
+}
+
+Table produto {
+  id_produto bigint [pk, not null, note: 'Positivo e estável · RN006']
+  sku varchar(80) [unique, not null, note: 'Código não vazio, sem espaços · RN006']
+  categoria varchar(240) [not null, note: 'Texto simples não vazio · RN006']
+  descricao varchar(240) [not null, note: 'Texto simples não vazio · RN006']
+  preco_referencia decimal(14,2) [not null, note: 'BRL ≥ 0 · RN006']
+}
+
+Table oferta {
+  id_oferta bigint [pk, not null, note: 'Positivo e estável · RN009']
+  id_vendedor bigint [not null, note: 'Positivo e estável · RN009']
+  id_produto bigint [not null, note: 'Positivo e estável · RN009']
+  preco_atual decimal(14,2) [not null, note: 'BRL ≥ 0 · RN009']
+  quantidade_disponivel int [not null, note: 'Inteiro ≥ 0 · RN016']
+  ativa boolean [not null, note: 'Verdadeiro ou falso · RN009']
+  indexes {
+    (id_vendedor, id_produto) [unique]
+  }
+}
+
+Table item_pedido {
+  id_pedido bigint [not null, note: 'Positivo e estável · RN006']
+  sequencia int [not null, note: 'Inteiro positivo · RN006']
+  id_oferta bigint [not null, note: 'Positivo e estável · RN006']
+  quantidade int [not null, note: 'Inteiro positivo · RN006']
+  preco_unitario decimal(14,2) [not null, note: 'BRL ≥ 0 · RN012']
+  descricao_compra varchar(240) [not null, note: 'Texto simples não vazio · RN012']
+  indexes {
+    (id_pedido, sequencia) [pk]
+  }
+}
+
+Table estoque {
+  id_estoque bigint [pk, not null, note: 'Positivo e estável · RN007']
+  localidade varchar(240) [not null, note: 'Texto simples não vazio · RN007']
+}
+
+Table saldo {
+  id_estoque bigint [not null, note: 'Positivo e estável · RN007']
+  id_produto bigint [not null, note: 'Positivo e estável · RN007']
+  quantidade int [not null, note: 'Inteiro ≥ 0 · RN007']
+  indexes {
+    (id_estoque, id_produto) [pk]
+  }
+}
+
+Table fornecedor {
+  id_fornecedor bigint [pk, not null, note: 'Positivo e estável · RN008']
+  cnpj char(14) [unique, not null, note: 'CNPJ canônico validado · RN008']
+  razao_social varchar(240) [not null, note: 'Texto simples não vazio · RN008']
+}
+
+Table fornecimento {
+  id_produto bigint [not null, note: 'Positivo e estável · RN008']
+  id_fornecedor bigint [not null, note: 'Positivo e estável · RN008']
+  inicio date [not null, note: 'Data civil válida · RN008']
+  indexes {
+    (id_produto, id_fornecedor) [pk]
+  }
+}
+
+Ref: cliente.id_cliente - pessoa_fisica.id_cliente [delete: restrict, update: restrict]
+Ref: cliente.id_cliente - pessoa_juridica.id_cliente [delete: restrict, update: restrict]
+Ref: cliente.id_cliente < forma_pagamento.id_cliente [delete: restrict, update: restrict]
+Ref: cliente.id_cliente < pedido.id_cliente [delete: restrict, update: restrict]
+Ref: pedido.id_pedido < entrega.id_pedido [delete: restrict, update: restrict]
+Ref: pedido.id_pedido < pagamento.id_pedido [delete: restrict, update: restrict]
+Ref: forma_pagamento.id_forma_pagamento < pagamento.id_forma_pagamento [delete: restrict, update: restrict]
+Ref: pagamento.id_pagamento < transacao.id_pagamento [delete: restrict, update: restrict]
+Ref: pedido.id_pedido < item_pedido.id_pedido [delete: restrict, update: restrict]
+Ref: oferta.id_oferta < item_pedido.id_oferta [delete: restrict, update: restrict]
+Ref: vendedor.id_vendedor < oferta.id_vendedor [delete: restrict, update: restrict]
+Ref: produto.id_produto < oferta.id_produto [delete: restrict, update: restrict]
+Ref: estoque.id_estoque < saldo.id_estoque [delete: restrict, update: restrict]
+Ref: produto.id_produto < saldo.id_produto [delete: restrict, update: restrict]
+Ref: produto.id_produto < fornecimento.id_produto [delete: restrict, update: restrict]
+Ref: fornecedor.id_fornecedor < fornecimento.id_fornecedor [delete: restrict, update: restrict]

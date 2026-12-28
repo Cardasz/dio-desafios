@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.drawio.bkp
+*.drawio.dtmp
+.~lock.*#
+Thumbs.db
+.DS_Store

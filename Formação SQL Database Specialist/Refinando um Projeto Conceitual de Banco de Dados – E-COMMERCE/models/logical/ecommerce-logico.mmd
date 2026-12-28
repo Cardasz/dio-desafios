@@ -1,0 +1,121 @@
+erDiagram
+    cliente {
+        bigint id_cliente PK
+        varchar endereco
+    }
+    pessoa_fisica {
+        bigint id_cliente PK, FK
+        char cpf UK
+        varchar nome
+    }
+    pessoa_juridica {
+        bigint id_cliente PK, FK
+        char cnpj UK
+        varchar razao_social
+    }
+    forma_pagamento {
+        bigint id_forma_pagamento PK
+        bigint id_cliente FK
+        varchar modalidade
+        varchar token_cartao
+        char validade
+        boolean ativa
+    }
+    pedido {
+        bigint id_pedido PK
+        bigint id_cliente FK
+        timestamp comprado_em
+        varchar descricao
+        varchar status_pedido
+        varchar endereco_entrega
+        decimal frete
+        smallint prazo_devolucao_dias
+    }
+    entrega {
+        bigint id_entrega PK
+        bigint id_pedido FK
+        varchar codigo_rastreio UK
+        varchar status_entrega
+        varchar transportadora
+        timestamp enviado_em
+        timestamp previsao_em
+        timestamp entregue_em
+    }
+    pagamento {
+        bigint id_pagamento PK
+        bigint id_pedido FK
+        bigint id_forma_pagamento FK
+        decimal valor
+        varchar status_pagamento
+    }
+    transacao {
+        varchar referencia PK
+        bigint id_pagamento FK
+        varchar operacao
+        varchar resultado
+        decimal valor
+        timestamp ocorrido_em
+    }
+    vendedor {
+        bigint id_vendedor PK
+        varchar razao_social
+        varchar localidade
+    }
+    produto {
+        bigint id_produto PK
+        varchar sku UK
+        varchar categoria
+        varchar descricao
+        decimal preco_referencia
+    }
+    oferta {
+        bigint id_oferta PK
+        bigint id_vendedor FK
+        bigint id_produto FK
+        decimal preco_atual
+        int quantidade_disponivel
+        boolean ativa
+    }
+    item_pedido {
+        bigint id_pedido PK, FK
+        int sequencia PK
+        bigint id_oferta FK
+        int quantidade
+        decimal preco_unitario
+        varchar descricao_compra
+    }
+    estoque {
+        bigint id_estoque PK
+        varchar localidade
+    }
+    saldo {
+        bigint id_estoque PK, FK
+        bigint id_produto PK, FK
+        int quantidade
+    }
+    fornecedor {
+        bigint id_fornecedor PK
+        char cnpj UK
+        varchar razao_social
+    }
+    fornecimento {
+        bigint id_produto PK, FK
+        bigint id_fornecedor PK, FK
+        date inicio
+    }
+    cliente ||--o| pessoa_fisica : "especializa"
+    cliente ||--o| pessoa_juridica : "especializa"
+    cliente ||..o{ forma_pagamento : "cadastra"
+    cliente ||..o{ pedido : "realiza"
+    pedido ||..o{ entrega : "gera"
+    pedido ||..o{ pagamento : "recebe"
+    forma_pagamento ||..o{ pagamento : "viabiliza"
+    pagamento ||..o{ transacao : "registra"
+    pedido ||--|{ item_pedido : "contém"
+    oferta ||..o{ item_pedido : "origina"
+    vendedor ||..o{ oferta : "publica"
+    produto ||..o{ oferta : "compõe"
+    estoque ||--o{ saldo : "mantém"
+    produto ||--o{ saldo : "possui"
+    produto ||--o{ fornecimento : "integra"
+    fornecedor ||--o{ fornecimento : "firma"
