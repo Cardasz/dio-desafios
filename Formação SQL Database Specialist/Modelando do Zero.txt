@@ -1,0 +1,24 @@
+Modelando do Zero
+
+https://youtu.be/S8yzx_jhL78?si=PPFSJ7AZpaQ9tqB1
+
+00:01
+[Música] E aí um desafio dois e relativamente tranquilo tá gente é sobre oficina vocês vão modelar do zero eu passei a narrativa para vocês e esses exemplos que eu sinto que eu fui criando aí através da ferramenta vocês vão criar também a partir dessas informações que estão expostas na narrativa então a oficina ela é um sistema de controle de vencimento de execução de jornadas de serviço então nós temos a ideia de ordem de serviço então se o que que vocês precisam fazer aqui identificar os objetos identificar a identidades
+
+00:40
+importantes nesse contexto para cá e criando os relacionamentos entre elas tá então uma ordem de serviço dentro de uma oficina e esse sistema para gerenciamento dessas Ordens de serviço dessas Oeste um cliente pelo que tá aqui pode levar mais de um carro para ser consertado ou então vai passar por uma revisão tá então tem conserto e revisão isso aí atributo ou é entidade vocês podem começar com como eu já comentei com uma modelagem mais simplificada vai colocando as informações e vai refinando volta na narrativa e refina é isso mesmo
+
+01:20
+que eu quero mostrar aqui que eu quero representar é vocês vão fazendo por exemplo a questão de revisão e conserto é um tipo de serviço são dois tipos diferentes elas são entidades separadas Então tem que verificar isso se há uma importância realmente para que isso ocorra lembre que uma entidade não faz sentido ela existir se não houver um relacionamento ok cada veículo é designado uma equipe de mecânicos que identificam os serviços a ser executados e preenche Moisés com a data de entrega então tem uma equipe
+
+01:56
+responsável e essa o s tem uma data de entrega a partir da Oeste eu vou calcular o valor do serviço Ok então a e também tem uma tabela de mão de obra então eu já sei que eu tenho informações específicas hoje relacionadas ao tipo de serviço e o valor que ele possui já tá tabelado o valor de cada verso Também irá compor ao S então a peça tem valor a mão de obra tem valor e esses dois irão compor o valor total da Oeste o cliente autoriza execução de serviços e nesse caso é a mesma equipe que avalia Que tipo de serviços irão ser executados
+
+02:40
+executa-os Então os mecânicos possuem código nome endereço especialidade cada Oeste possui um número de identificação data de Missão um valor status e uma data para conclusão dos trabalhos Então essas aqui gente mais alguma coisa tem tem mais uma Oeste pode ser composta por vários serviços e o mesmo serviço por estar contido em mais de um S pode ter vários tipos de peça e uma peça pode estar presente em mais de moedas isso aqui gente é claro que é um relacionamento Ele para Ele tá já dei até uma dica aqui para vocês então vocês
+
+03:25
+vão A partir dessa narrativa Criar o seu modelo do zero incisão refinando não tem assim muito problema de a errou Poxa não era fada da melhor forma que eu fiz refaz troca era um atributo geralmente de idade não é uma entidade não faz sentido virou atributo esses começam a criar não esse relacionamento é que não faz sentido ser um para um n para ele não faz sentido onde que eu vou colocar é um relacionamento vai ter algum tipo de atributo associado a ele então São perguntas que vocês vão realizando no decorrer da modelagem tá
+
+04:02
+então esse é o segundo dos livros que eu passo para vocês e a mesma coisa cria o modelo gera PNG cria lá um repositório e faz um upload né pela plataforma lá pela web do kit Hub e submete para gente Ok então gente até a próxima [Música]
